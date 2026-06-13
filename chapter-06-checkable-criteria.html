@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; 把抽象目标改写成可检查标准（From Abstract Goal to Checkable Criteria） – 任务编译能力</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-07-context-package.html" rel="next">
+<link href="./chapter-05-target-artifact.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f418161beb48e0141c760e455f12af2c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-95edd58b3b27b9774827898c46d4f452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8fd8d5ae0c9443bae954c065c7c237ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-95edd58b3b27b9774827898c46d4f452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-06-checkable-criteria.html">第二部分：从目标产物到可执行任务系统</a></li><li class="breadcrumb-item"><a href="./chapter-06-checkable-criteria.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">把抽象目标改写成可检查标准（From Abstract Goal to Checkable Criteria）</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">任务编译能力</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">导论：任务编译能力是什么（What Is Task Compilation Capability）</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01-task-compilation-document.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">把模糊目标变成任务编译文档（From Ambiguous Goal to Task Compilation Document）</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">第一部分：从模糊目标到清晰产物</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02-contextualize-ambiguous-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">把模糊目标放回具体情境（Contextualizing Ambiguous Goals）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03-real-intent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">把表层表达改写成真实意图（From Surface Expression to Real Intent）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04-core-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">把混乱现象收束成核心问题（Converging Chaos into Core Problem）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05-target-artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">把真实意图定义成目标产物（From Real Intent to Target Artifact）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">第二部分：从目标产物到可执行任务系统</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06-checkable-criteria.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">把抽象目标改写成可检查标准（From Abstract Goal to Checkable Criteria）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07-context-package.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">把材料整理成上下文包（From Material Pile to Context Package）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08-task-cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">把目标产物拆成任务（From Target Artifact to Task Cards）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09-workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">把任务清单编排成 Workflow（From Task List to Workflow）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10-execution-allocation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">把任务分配给模型、工具和人（Allocating Tasks to Models, Tools, and Humans）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">第三部分：从执行结果到持续修正</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11-evaluation-feedback.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">把输出结果放入评估反馈（From Output to Evaluation Feedback）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12-versioned-iteration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">把一次编译沉淀为下一轮版本（From One Compilation to Next Version）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">总结：从模糊目标到可执行系统</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#本章问题" id="toc-本章问题" class="nav-link active" data-scroll-target="#本章问题"><span class="header-section-number">7.1</span> 本章问题</a></li>
+  <li><a href="#背景为什么这章重要" id="toc-背景为什么这章重要" class="nav-link" data-scroll-target="#背景为什么这章重要"><span class="header-section-number">7.2</span> 背景：为什么这章重要</a></li>
+  <li><a href="#核心内容" id="toc-核心内容" class="nav-link" data-scroll-target="#核心内容"><span class="header-section-number">7.3</span> 核心内容</a>
+  <ul class="collapse">
+  <li><a href="#动作一删掉抽象形容词remove-abstract-adjectives" id="toc-动作一删掉抽象形容词remove-abstract-adjectives" class="nav-link" data-scroll-target="#动作一删掉抽象形容词remove-abstract-adjectives"><span class="header-section-number">7.3.1</span> 动作一：删掉抽象形容词（Remove Abstract Adjectives）</a></li>
+  <li><a href="#动作二拆出必须出现的字段extract-required-fields" id="toc-动作二拆出必须出现的字段extract-required-fields" class="nav-link" data-scroll-target="#动作二拆出必须出现的字段extract-required-fields"><span class="header-section-number">7.3.2</span> 动作二：拆出必须出现的字段（Extract Required Fields）</a></li>
+  <li><a href="#动作三给每个字段写合格状态write-pass-criteria-for-each-field" id="toc-动作三给每个字段写合格状态write-pass-criteria-for-each-field" class="nav-link" data-scroll-target="#动作三给每个字段写合格状态write-pass-criteria-for-each-field"><span class="header-section-number">7.3.3</span> 动作三：给每个字段写合格状态（Write Pass Criteria for Each Field）</a></li>
+  <li><a href="#动作四补充失败时的修正动作add-correction-actions-on-failure" id="toc-动作四补充失败时的修正动作add-correction-actions-on-failure" class="nav-link" data-scroll-target="#动作四补充失败时的修正动作add-correction-actions-on-failure"><span class="header-section-number">7.3.4</span> 动作四：补充失败时的修正动作（Add Correction Actions on Failure）</a></li>
+  <li><a href="#形成可检查标准表checkable-criteria-table" id="toc-形成可检查标准表checkable-criteria-table" class="nav-link" data-scroll-target="#形成可检查标准表checkable-criteria-table"><span class="header-section-number">7.3.5</span> 形成可检查标准表（Checkable Criteria Table）</a></li>
+  </ul></li>
+  <li><a href="#例子与实践" id="toc-例子与实践" class="nav-link" data-scroll-target="#例子与实践"><span class="header-section-number">7.4</span> 例子与实践</a>
+  <ul class="collapse">
+  <li><a href="#完整例子从任务要清楚到可检查标准表" id="toc-完整例子从任务要清楚到可检查标准表" class="nav-link" data-scroll-target="#完整例子从任务要清楚到可检查标准表"><span class="header-section-number">7.4.1</span> 完整例子：从”任务要清楚”到可检查标准表</a></li>
+  <li><a href="#更多例子" id="toc-更多例子" class="nav-link" data-scroll-target="#更多例子"><span class="header-section-number">7.4.2</span> 更多例子</a></li>
+  <li><a href="#练习" id="toc-练习" class="nav-link" data-scroll-target="#练习"><span class="header-section-number">7.4.3</span> 练习</a></li>
+  </ul></li>
+  <li><a href="#小结" id="toc-小结" class="nav-link" data-scroll-target="#小结"><span class="header-section-number">7.5</span> 小结</a></li>
+  <li><a href="#从业者输出" id="toc-从业者输出" class="nav-link" data-scroll-target="#从业者输出"><span class="header-section-number">7.6</span> 从业者输出</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-06-checkable-criteria.html">第二部分：从目标产物到可执行任务系统</a></li><li class="breadcrumb-item"><a href="./chapter-06-checkable-criteria.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">把抽象目标改写成可检查标准（From Abstract Goal to Checkable Criteria）</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">把抽象目标改写成可检查标准（From Abstract Goal to Checkable Criteria）</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="本章问题" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="本章问题"><span class="header-section-number">7.1</span> 本章问题</h2>
+<p>“任务要清楚。”</p>
+<p>这句话对吗？对。有用吗？没有。因为”清楚”无法检查。你说任务清楚了，我说还不够清楚，谁对？没有标准，就没有判断。没有判断，就没有执行。没有执行，任务永远是”再改改”。</p>
+<p>抽象目标（abstract goal）看起来像要求，实际上只是感受。它描述的是一种期待的状态，而不是可观察、可测量、可判断的条件。你不能对一个感受执行操作，你只能对一个标准执行检查。</p>
+</section>
+<section id="背景为什么这章重要" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="背景为什么这章重要"><span class="header-section-number">7.2</span> 背景：为什么这章重要</h2>
+<p>前五章的链路你已经走过：模糊目标 → 情境化 → 真实意图 → 核心问题 → 目标产物。你有了一个具体的产物目标。但现在的问题变成了：你怎么知道自己做完了？</p>
+<p>没有可检查标准（checkable criteria）之前，“做完”是由感觉决定的。感觉差不多了就是做完了，感觉还差点就继续改。这种感觉驱动的工作方式，是所有拖延、反复和交付不确定性的根源。</p>
+<p>可检查标准把”做完”从主观判断变成客观检查。它解决的四个问题：</p>
+<ol type="1">
+<li>你不知道什么时候停：一直在改，因为没有”够了”的边界</li>
+<li>你不知道什么算好：一直在猜，因为没有合格的具体定义</li>
+<li>你无法验收：执行者说做完了，你无法判断是否真的做完了</li>
+<li>你无法修正失败：失败没有一条具体描述，只有”感觉不对”</li>
+</ol>
+<p>可检查标准不只是检查工具，它是正向设计的起点。一旦标准清楚，后续的上下文包（context package）、任务清单（task list）、workflow（Workflow）、评估反馈（evaluation feedback）全都有了依据。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>输入</strong></td>
+<td>一句抽象目标，如”任务要清楚”</td>
+</tr>
+<tr class="even">
+<td><strong>输出</strong></td>
+<td>一份可检查标准表（Checkable Criteria Table）</td>
+</tr>
+<tr class="odd">
+<td><strong>核心能力</strong></td>
+<td>把主观感受转化为通过/未通过的客观标准</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="核心内容" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="核心内容"><span class="header-section-number">7.3</span> 核心内容</h2>
+<p>把抽象目标改写成可检查标准只需要四个动作。每个动作都有一句检查规则，确保你不是在凭感觉做，而是在按步骤执行。</p>
+<section id="动作一删掉抽象形容词remove-abstract-adjectives" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="动作一删掉抽象形容词remove-abstract-adjectives"><span class="header-section-number">7.3.1</span> 动作一：删掉抽象形容词（Remove Abstract Adjectives）</h3>
+<p>抽象形容词是”清楚、好、合理、充分、完善、有效、规范”。这些词在做日常沟通时可以用，但在做任务编译时是噪声。它们描述的是感受，不是条件。</p>
+<p><strong>操作规则：</strong> 把目标句中的所有形容词划掉。只剩下名词和动词。</p>
+<p>原始目标：</p>
+<blockquote class="blockquote">
+<p>任务要清楚。</p>
+</blockquote>
+<p>删掉抽象形容词”清楚”之后：</p>
+<blockquote class="blockquote">
+<p>任务。</p>
+</blockquote>
+<p>只剩一个名词。这意味着原始目标里没有任何可执行信息。这不是坏事——它暴露了真相：原来我们连”任务”指的什么都不知道。</p>
+<p><strong>检查规则：</strong> 如果删完形容词句子不成立了，说明原句没有实质内容。</p>
+<p>再做一个例子：</p>
+<blockquote class="blockquote">
+<p>报告要完整易读。</p>
+</blockquote>
+<p>删掉”完整”和”易读”：</p>
+<blockquote class="blockquote">
+<p>报告。</p>
+</blockquote>
+<p>和”任务”一样，只剩一个名词。</p>
+<p>抽象形容词被删除之后，空泛的目标会露出它的本来面目：一片空白。这不代表你之前的工作是错的，它只是告诉你——需要填入具体内容了。</p>
+</section>
+<section id="动作二拆出必须出现的字段extract-required-fields" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="动作二拆出必须出现的字段extract-required-fields"><span class="header-section-number">7.3.2</span> 动作二：拆出必须出现的字段（Extract Required Fields）</h3>
+<p>字段（fields）是判断标准的基本单位。“任务要清楚”不等于一个标准，它包含多个必须明确的子项目。</p>
+<p><strong>操作规则：</strong> 针对目标涉及的对象，拆解出必须独立判断的维度。</p>
+<p>对于”任务”来说，要判断它是否”清楚”，至少需要检查七个维度：</p>
+<ol type="1">
+<li><strong>目标产物</strong>（Target Artifact）：这个任务最终要产出什么？</li>
+<li><strong>输入范围</strong>（Input Scope）：从哪里开始？用什么材料？</li>
+<li><strong>输出格式</strong>（Output Format）：产出的形式是什么？</li>
+<li><strong>任务步骤</strong>（Task Steps）：执行者需要做什么？</li>
+<li><strong>执行者</strong>（Executor）：谁来做？</li>
+<li><strong>完成条件</strong>（Completion Condition）：怎样才算做完？</li>
+<li><strong>失败修正规则</strong>（Failure Correction Rule）：做错了怎么办？</li>
+</ol>
+<p>这七个字段是”任务清楚”这个抽象概念的操作化（operationalization）结果。每个字段都是一个独立的检查点。</p>
+<p><strong>检查规则：</strong> 如果一个字段无法用”是/否”或”通过/未通过”判断，说明它还不够细，需要继续拆分。</p>
+</section>
+<section id="动作三给每个字段写合格状态write-pass-criteria-for-each-field" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="动作三给每个字段写合格状态write-pass-criteria-for-each-field"><span class="header-section-number">7.3.3</span> 动作三：给每个字段写合格状态（Write Pass Criteria for Each Field）</h3>
+<p>合格状态（pass criterion）必须是一条可观察的陈述。看到它，你能立刻判断”通过了”或”未通过”。</p>
+<p><strong>操作规则：</strong> 对每个字段，写一句以”必须”开头的条件句，满足条件即为通过。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>合格状态（通过条件）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>目标产物明确</td>
+<td>必须写出一句”目标产物是……“，且产物是一个可交付对象（文档、代码、配置、表格等），不是抽象概念</td>
+</tr>
+<tr class="even">
+<td>输入范围明确</td>
+<td>必须写明从哪里获取输入材料，或写明”无输入”</td>
+</tr>
+<tr class="odd">
+<td>输出格式明确</td>
+<td>必须写明输出格式（Markdown、JSON、PDF、表格等）</td>
+</tr>
+<tr class="even">
+<td>任务步骤明确</td>
+<td>必须按顺序写出至少三步动作，每步包含动作动词</td>
+</tr>
+<tr class="odd">
+<td>执行者明确</td>
+<td>必须写明由谁执行（具体人名、角色、模型名、工具名）</td>
+</tr>
+<tr class="even">
+<td>完成条件明确</td>
+<td>必须写明一条可观察的结果标志（例如”文件已生成”“邮件已发送”“测试全部通过”）</td>
+</tr>
+<tr class="odd">
+<td>失败修正规则明确</td>
+<td>必须写明当以上任何一条未通过时的处理方式</td>
+</tr>
+</tbody>
+</table>
+<p>这七条标准就是”任务要清楚”的操作化定义。你不需要再判断”清楚不清楚”，你只需要逐条打勾。</p>
+<p><strong>检查规则：</strong> 合格状态必须能让一个不了解项目背景的新人独立判断通过/未通过。如果你写的条件需要”根据经验判断”，说明合格状态写得不够具体。</p>
+</section>
+<section id="动作四补充失败时的修正动作add-correction-actions-on-failure" class="level3" data-number="7.3.4">
+<h3 data-number="7.3.4" class="anchored" data-anchor-id="动作四补充失败时的修正动作add-correction-actions-on-failure"><span class="header-section-number">7.3.4</span> 动作四：补充失败时的修正动作（Add Correction Actions on Failure）</h3>
+<p>只有合格状态是不够的。当检查发现未通过时，执行者需要知道下一步做什么。没有修正动作，“未通过”就是一个死胡同。</p>
+<p><strong>操作规则：</strong> 对每个字段的未通过状态，写具体的修正动作。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>未通过判断</th>
+<th>修正动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>目标产物不明确</td>
+<td>没有写出目标产物，或产物是抽象概念</td>
+<td>回到第 5 章方法，把真实意图定义成可交付对象</td>
+</tr>
+<tr class="even">
+<td>输入范围不明确</td>
+<td>没有写明输入来源</td>
+<td>列出所有需要使用的材料来源，如果没有输入则写明”无输入”</td>
+</tr>
+<tr class="odd">
+<td>输出格式不明确</td>
+<td>没有写明格式</td>
+<td>确认交付场景需要的格式（使用者要求什么格式就写什么）</td>
+</tr>
+<tr class="even">
+<td>任务步骤不明确</td>
+<td>步骤不足三步，或步骤缺少动作动词</td>
+<td>逐步骤检查：每步是否以动词开头？是否可执行？</td>
+</tr>
+<tr class="odd">
+<td>执行者不明确</td>
+<td>没有写明具体执行者</td>
+<td>写明具体的人、模型或工具名，不能写”负责人”或”相关人员”</td>
+</tr>
+<tr class="even">
+<td>完成条件不明确</td>
+<td>条件不可观察</td>
+<td>重写成可观察描述：文件生成、状态变更、邮件发送、测试通过等</td>
+</tr>
+<tr class="odd">
+<td>失败修正规则不明确</td>
+<td>没有修正规则或规则不可执行</td>
+<td>补充一条具体动作，写明未通过时回到哪一步、做什么修正</td>
+</tr>
+</tbody>
+</table>
+<p><strong>检查规则：</strong> 修正动作必须指明”回到哪一步 + 做什么动作”。只说”重新检查”是不够的，要说”回到第二步，检查输入字段是否完整”。</p>
+</section>
+<section id="形成可检查标准表checkable-criteria-table" class="level3" data-number="7.3.5">
+<h3 data-number="7.3.5" class="anchored" data-anchor-id="形成可检查标准表checkable-criteria-table"><span class="header-section-number">7.3.5</span> 形成可检查标准表（Checkable Criteria Table）</h3>
+<p>把四个动作的结果合并成一张标准表：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 可检查标准表</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> # <span class="pp">|</span> 字段 <span class="pp">|</span> 通过条件 <span class="pp">|</span> 未通过修正 <span class="pp">|</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> 目标产物 <span class="pp">|</span> 写出一句"目标产物是……"，产物是可交付对象 <span class="pp">|</span> 回到第 5 章，把真实意图定义成可交付对象 <span class="pp">|</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> 输入范围 <span class="pp">|</span> 写明输入来源或"无输入" <span class="pp">|</span> 列出所有材料来源，没有则写明"无输入" <span class="pp">|</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> 输出格式 <span class="pp">|</span> 写明具体格式（Markdown / JSON / PDF 等） <span class="pp">|</span> 确认使用场景要求的格式 <span class="pp">|</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> 任务步骤 <span class="pp">|</span> 至少三步，每步以动词开头 <span class="pp">|</span> 逐步骤检查：每步是否以动词开头 <span class="pp">|</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 5 <span class="pp">|</span> 执行者 <span class="pp">|</span> 写明具体的人/模型/工具名 <span class="pp">|</span> 替换"负责人""相关人员"为具体名称 <span class="pp">|</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 6 <span class="pp">|</span> 完成条件 <span class="pp">|</span> 写出一条可观察的结果标志 <span class="pp">|</span> 重写成可观察描述 <span class="pp">|</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> 失败修正规则 <span class="pp">|</span> 写明未通过时回到哪一步、做什么 <span class="pp">|</span> 补充具体动作，指明回到哪一步 <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>这张表就是”任务要清楚”的可检查版本。你不需要再争论”清楚不清楚”，你只需要逐行检查：</p>
+<ul>
+<li>第一行通过了吗？通过 ✓</li>
+<li>第二行通过了吗？通过 ✓</li>
+<li>…</li>
+</ul>
+<p>七行全过，任务清楚了。任何一行没过，按修正动作执行。</p>
+</section>
+</section>
+<section id="例子与实践" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="例子与实践"><span class="header-section-number">7.4</span> 例子与实践</h2>
+<section id="完整例子从任务要清楚到可检查标准表" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="完整例子从任务要清楚到可检查标准表"><span class="header-section-number">7.4.1</span> 完整例子：从”任务要清楚”到可检查标准表</h3>
+<p>我们用这个例子把整套动作走一遍。</p>
+<p><strong>原始目标：</strong></p>
+<blockquote class="blockquote">
+<p>任务要清楚。</p>
+</blockquote>
+<p><strong>动作一：删掉抽象形容词</strong></p>
+<blockquote class="blockquote">
+<p>任务。</p>
+</blockquote>
+<p>只剩名词。原始目标没有任何实质内容。</p>
+<p><strong>动作二：拆出必须出现的字段</strong></p>
+<p>针对”任务”这个对象，拆出七个必须明确的维度：</p>
+<ol type="1">
+<li>目标产物</li>
+<li>输入范围</li>
+<li>输出格式</li>
+<li>任务步骤</li>
+<li>执行者</li>
+<li>完成条件</li>
+<li>失败修正规则</li>
+</ol>
+<p><strong>动作三：给每个字段写合格状态</strong></p>
+<p>假设当前任务是把项目计划整理成文档：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>合格状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>目标产物</td>
+<td>必须写出一句”目标产物是一份项目计划文档”</td>
+</tr>
+<tr class="even">
+<td>输入范围</td>
+<td>必须写明输入来源：过往会议记录、需求文档、团队反馈</td>
+</tr>
+<tr class="odd">
+<td>输出格式</td>
+<td>必须写明输出格式：Markdown</td>
+</tr>
+<tr class="even">
+<td>任务步骤</td>
+<td>必须按顺序写出三步：收集输入材料 → 整理结构 → 撰写内容</td>
+</tr>
+<tr class="odd">
+<td>执行者</td>
+<td>必须写明执行者：项目经理</td>
+</tr>
+<tr class="even">
+<td>完成条件</td>
+<td>必须写出一条可观察结果：文档已生成并上传至共享目录</td>
+</tr>
+<tr class="odd">
+<td>失败修正规则</td>
+<td>必须写明未通过时的处理方式：回到第二步补字段</td>
+</tr>
+</tbody>
+</table>
+<p><strong>动作四：补充失败时的修正动作</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>未通过判断</th>
+<th>修正动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>目标产物</td>
+<td>没有写明”目标产物是……”</td>
+<td>回到第 5 章方法，定义具体产物</td>
+</tr>
+<tr class="even">
+<td>输入范围</td>
+<td>没有写明输入来源</td>
+<td>列出过往会议记录、需求文档、团队反馈</td>
+</tr>
+<tr class="odd">
+<td>输出格式</td>
+<td>没有写明格式</td>
+<td>确认输出为 Markdown</td>
+</tr>
+<tr class="even">
+<td>任务步骤</td>
+<td>步骤不足三步</td>
+<td>补充”收集材料”和”上传至共享目录”</td>
+</tr>
+<tr class="odd">
+<td>执行者</td>
+<td>没有具体人名</td>
+<td>写明”项目经理张三”</td>
+</tr>
+<tr class="even">
+<td>完成条件</td>
+<td>不可观察</td>
+<td>改为”项目计划文档已上传至 /docs/project-plan/ 目录”</td>
+</tr>
+<tr class="odd">
+<td>失败修正规则</td>
+<td>规则不可执行</td>
+<td>写明回到第二步，检查输入字段是否完整</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最终可检查标准表：</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 可检查标准表</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> # <span class="pp">|</span> 字段 <span class="pp">|</span> 通过条件 <span class="pp">|</span> 未通过修正 <span class="pp">|</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> 目标产物 <span class="pp">|</span> 目标产物是一份项目计划文档 <span class="pp">|</span> 回到第 5 章，把真实意图定义成可交付对象 <span class="pp">|</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> 输入范围 <span class="pp">|</span> 输入来源：过往会议记录、需求文档、团队反馈 <span class="pp">|</span> 列出所有材料来源 <span class="pp">|</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> 输出格式 <span class="pp">|</span> 输出格式：Markdown <span class="pp">|</span> 确认使用场景要求的格式 <span class="pp">|</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> 任务步骤 <span class="pp">|</span> 三步：收集输入材料 → 整理结构 → 撰写内容 <span class="pp">|</span> 补充缺失步骤，确保每步以动词开头 <span class="pp">|</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 5 <span class="pp">|</span> 执行者 <span class="pp">|</span> 执行者：项目经理张三 <span class="pp">|</span> 替换抽象角色为具体人名 <span class="pp">|</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 6 <span class="pp">|</span> 完成条件 <span class="pp">|</span> 文档已上传至 /docs/project-plan/ 目录 <span class="pp">|</span> 重写成可观察的物理状态 <span class="pp">|</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> 失败修正规则 <span class="pp">|</span> 任一字段未通过 → 回到对应字段，检查并补全 <span class="pp">|</span> 补充具体动作，指明回到哪一步 <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>现在你可以逐行检查。七行全过，“任务要清楚”实现了。任何一行不过，按修正动作执行，不争论。</p>
+</section>
+<section id="更多例子" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="更多例子"><span class="header-section-number">7.4.2</span> 更多例子</h3>
+<p><strong>例子 2：报告要完整易读</strong></p>
+<p>动作一删形容词：报告。 动作二拆字段：目标产物、内容结构、阅读对象、篇幅限制、更新方式。 动作三写合格状态：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>合格状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>目标产物</td>
+<td>一份季度技术报告</td>
+</tr>
+<tr class="even">
+<td>内容结构</td>
+<td>包含背景、数据、分析、结论四个部分</td>
+</tr>
+<tr class="odd">
+<td>阅读对象</td>
+<td>面向技术负责人，非技术人员也能理解结论</td>
+</tr>
+<tr class="even">
+<td>篇幅限制</td>
+<td>正文不超过 5 页</td>
+</tr>
+<tr class="odd">
+<td>更新方式</td>
+<td>每季度末更新一次</td>
+</tr>
+</tbody>
+</table>
+<p>动作四补充修正：任一字段不满足，回到对应字段补充。</p>
+<p><strong>例子 3：代码要规范</strong></p>
+<p>动作一删形容词：代码。 动作二拆字段：代码风格、测试覆盖、文档注释、构建通过、无已知 bug。 动作三写合格状态：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>合格状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>代码风格</td>
+<td>通过 linter 检查，无 error 和 warning</td>
+</tr>
+<tr class="even">
+<td>测试覆盖</td>
+<td>新增代码测试覆盖率 ≥ 80%</td>
+</tr>
+<tr class="odd">
+<td>文档注释</td>
+<td>所有 public API 有 JSDoc 注释</td>
+</tr>
+<tr class="even">
+<td>构建通过</td>
+<td><code>npm run build</code> 无错误</td>
+</tr>
+<tr class="odd">
+<td>无已知 bug</td>
+<td>所有 P0/P1 issue 已关闭</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="练习" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="练习"><span class="header-section-number">7.4.3</span> 练习</h3>
+<p>将以下抽象目标改写成可检查标准表。每个目标至少拆出五个字段，写通过条件和未通过修正。</p>
+<ol type="1">
+<li><strong>“设计要合理。”</strong>
+<ul>
+<li>拆字段提示：目标产物、设计原则、评审方式、修改记录、验收方式</li>
+</ul></li>
+<li><strong>“沟通要高效。”</strong>
+<ul>
+<li>拆字段提示：沟通目标、参与人、信息载体、回复时限、决策记录</li>
+</ul></li>
+<li><strong>“文档要完善。”</strong>
+<ul>
+<li>拆字段提示：文档目标、阅读对象、内容结构、更新频率、版本管理</li>
+</ul></li>
+<li><strong>“项目要可控。”</strong>
+<ul>
+<li>拆字段提示：进度跟踪、风险登记、变更流程、状态报告、决策记录</li>
+</ul></li>
+<li><strong>“测试要充分。”</strong>
+<ul>
+<li>拆字段提示：测试范围、测试用例、覆盖率、通过率、回归策略</li>
+</ul></li>
+</ol>
+</section>
+</section>
+<section id="小结" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="小结"><span class="header-section-number">7.5</span> 小结</h2>
+<p>这一章的核心只有一句话：<strong>抽象目标不可执行，可检查标准才可执行。</strong></p>
+<p>你学会的四个动作——删抽象形容词、拆字段、写合格状态、补充修正动作——是一条可复用的转换链路。任何时候有人说出模糊目标，你都可以用这套动作把它变成一张可检查标准表。</p>
+<p>完成这一章后，你应该能够：</p>
+<ul>
+<li>识别出抽象形容词，并将其从目标描述中删除</li>
+<li>针对具体对象拆出需要独立判断的字段</li>
+<li>为每个字段写出一条可观察的通过条件</li>
+<li>为每个未通过状态写出一条可执行的修正动作</li>
+<li>把以上结果合并成一张可检查标准表</li>
+<li>用标准表替代”感觉”来做判断</li>
+</ul>
+</section>
+<section id="从业者输出" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="从业者输出"><span class="header-section-number">7.6</span> 从业者输出</h2>
+<p>将以下模板复制到你的任务编译文档中，命名为”可检查标准表”。以后每次定义任务目标后，打开这个模板填写。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## 可检查标准表</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>原始目标：请在此填写原始抽象目标</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">### 动作一：删掉抽象形容词</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>删掉形容词后的剩余内容：</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">### 动作二：拆出必须出现的字段</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> # <span class="pp">|</span> 字段名 <span class="pp">|</span> 说明 <span class="pp">|</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 5 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 6 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="fu">### 动作三：合格状态 + 动作四：修正动作</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> # <span class="pp">|</span> 字段 <span class="pp">|</span> 通过条件 <span class="pp">|</span> 未通过修正 <span class="pp">|</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 2 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 3 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 4 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 5 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 6 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 7 <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="fu">### 检查结果</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 字段 1 通过</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 字段 2 通过</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 字段 3 通过</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 字段 4 通过</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 字段 5 通过</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 字段 6 通过</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> 字段 7 通过</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>所有字段通过 → 任务标准明确。任一字段未通过 → 按修正动作执行。</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>完成至少三次可检查标准表填写之后再进入下一章。下一章将教你如何基于这些标准把零散材料整理成可供执行的上下文包（Context Package）——让执行者拥有开始行动所需的信息环境。</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-05-target-artifact.html" class="pagination-link" aria-label="把真实意图定义成目标产物（From Real Intent to Target Artifact）">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">把真实意图定义成目标产物（From Real Intent to Target Artifact）</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-07-context-package.html" class="pagination-link" aria-label="把材料整理成上下文包（From Material Pile to Context Package）">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">把材料整理成上下文包（From Material Pile to Context Package）</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

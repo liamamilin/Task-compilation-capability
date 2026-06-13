@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; 把目标产物拆成任务（From Target Artifact to Task Cards） – 任务编译能力</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-09-workflow.html" rel="next">
+<link href="./chapter-07-context-package.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f418161beb48e0141c760e455f12af2c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-95edd58b3b27b9774827898c46d4f452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8fd8d5ae0c9443bae954c065c7c237ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-95edd58b3b27b9774827898c46d4f452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-06-checkable-criteria.html">第二部分：从目标产物到可执行任务系统</a></li><li class="breadcrumb-item"><a href="./chapter-08-task-cards.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">把目标产物拆成任务（From Target Artifact to Task Cards）</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">任务编译能力</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">导论：任务编译能力是什么（What Is Task Compilation Capability）</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01-task-compilation-document.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">把模糊目标变成任务编译文档（From Ambiguous Goal to Task Compilation Document）</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">第一部分：从模糊目标到清晰产物</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02-contextualize-ambiguous-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">把模糊目标放回具体情境（Contextualizing Ambiguous Goals）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03-real-intent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">把表层表达改写成真实意图（From Surface Expression to Real Intent）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04-core-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">把混乱现象收束成核心问题（Converging Chaos into Core Problem）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05-target-artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">把真实意图定义成目标产物（From Real Intent to Target Artifact）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">第二部分：从目标产物到可执行任务系统</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06-checkable-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">把抽象目标改写成可检查标准（From Abstract Goal to Checkable Criteria）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07-context-package.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">把材料整理成上下文包（From Material Pile to Context Package）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08-task-cards.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">把目标产物拆成任务（From Target Artifact to Task Cards）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09-workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">把任务清单编排成 Workflow（From Task List to Workflow）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10-execution-allocation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">把任务分配给模型、工具和人（Allocating Tasks to Models, Tools, and Humans）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">第三部分：从执行结果到持续修正</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11-evaluation-feedback.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">把输出结果放入评估反馈（From Output to Evaluation Feedback）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12-versioned-iteration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">把一次编译沉淀为下一轮版本（From One Compilation to Next Version）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">总结：从模糊目标到可执行系统</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#本章问题" id="toc-本章问题" class="nav-link active" data-scroll-target="#本章问题"><span class="header-section-number">9.1</span> 本章问题</a></li>
+  <li><a href="#背景为什么这章重要" id="toc-背景为什么这章重要" class="nav-link" data-scroll-target="#背景为什么这章重要"><span class="header-section-number">9.2</span> 背景：为什么这章重要</a></li>
+  <li><a href="#核心内容" id="toc-核心内容" class="nav-link" data-scroll-target="#核心内容"><span class="header-section-number">9.3</span> 核心内容</a>
+  <ul class="collapse">
+  <li><a href="#第一步拆出产物组成部分" id="toc-第一步拆出产物组成部分" class="nav-link" data-scroll-target="#第一步拆出产物组成部分"><span class="header-section-number">9.3.1</span> 第一步：拆出产物组成部分</a></li>
+  <li><a href="#第二步为每个部分设置一个任务" id="toc-第二步为每个部分设置一个任务" class="nav-link" data-scroll-target="#第二步为每个部分设置一个任务"><span class="header-section-number">9.3.2</span> 第二步：为每个部分设置一个任务</a></li>
+  <li><a href="#第三步给每个任务写输入" id="toc-第三步给每个任务写输入" class="nav-link" data-scroll-target="#第三步给每个任务写输入"><span class="header-section-number">9.3.3</span> 第三步：给每个任务写输入</a></li>
+  <li><a href="#第四步给每个任务写输出" id="toc-第四步给每个任务写输出" class="nav-link" data-scroll-target="#第四步给每个任务写输出"><span class="header-section-number">9.3.4</span> 第四步：给每个任务写输出</a></li>
+  <li><a href="#第五步形成任务清单或任务卡" id="toc-第五步形成任务清单或任务卡" class="nav-link" data-scroll-target="#第五步形成任务清单或任务卡"><span class="header-section-number">9.3.5</span> 第五步：形成任务清单或任务卡</a></li>
+  <li><a href="#任务卡模板" id="toc-任务卡模板" class="nav-link" data-scroll-target="#任务卡模板"><span class="header-section-number">9.3.6</span> 任务卡模板</a></li>
+  <li><a href="#拆解的正确性检查" id="toc-拆解的正确性检查" class="nav-link" data-scroll-target="#拆解的正确性检查"><span class="header-section-number">9.3.7</span> 拆解的正确性检查</a></li>
+  <li><a href="#常见失败与修正" id="toc-常见失败与修正" class="nav-link" data-scroll-target="#常见失败与修正"><span class="header-section-number">9.3.8</span> 常见失败与修正</a></li>
+  </ul></li>
+  <li><a href="#例子与实践" id="toc-例子与实践" class="nav-link" data-scroll-target="#例子与实践"><span class="header-section-number">9.4</span> 例子与实践</a>
+  <ul class="collapse">
+  <li><a href="#第一步拆产物组成部分" id="toc-第一步拆产物组成部分" class="nav-link" data-scroll-target="#第一步拆产物组成部分"><span class="header-section-number">9.4.1</span> 第一步：拆产物组成部分</a></li>
+  <li><a href="#第二步为每个部分设任务" id="toc-第二步为每个部分设任务" class="nav-link" data-scroll-target="#第二步为每个部分设任务"><span class="header-section-number">9.4.2</span> 第二步：为每个部分设任务</a></li>
+  <li><a href="#第三步写输入" id="toc-第三步写输入" class="nav-link" data-scroll-target="#第三步写输入"><span class="header-section-number">9.4.3</span> 第三步：写输入</a></li>
+  <li><a href="#第四步写输出" id="toc-第四步写输出" class="nav-link" data-scroll-target="#第四步写输出"><span class="header-section-number">9.4.4</span> 第四步：写输出</a></li>
+  <li><a href="#第五步形成任务卡" id="toc-第五步形成任务卡" class="nav-link" data-scroll-target="#第五步形成任务卡"><span class="header-section-number">9.4.5</span> 第五步：形成任务卡</a></li>
+  </ul></li>
+  <li><a href="#小结" id="toc-小结" class="nav-link" data-scroll-target="#小结"><span class="header-section-number">9.5</span> 小结</a></li>
+  <li><a href="#从业者输出" id="toc-从业者输出" class="nav-link" data-scroll-target="#从业者输出"><span class="header-section-number">9.6</span> 从业者输出</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-06-checkable-criteria.html">第二部分：从目标产物到可执行任务系统</a></li><li class="breadcrumb-item"><a href="./chapter-08-task-cards.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">把目标产物拆成任务（From Target Artifact to Task Cards）</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">把目标产物拆成任务（From Target Artifact to Task Cards）</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="本章问题" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="本章问题"><span class="header-section-number">9.1</span> 本章问题</h2>
+<p>你面前摆着一份目标产物说明——它描述了要交付什么、给谁用、怎么用。但目标产物和”开始干活”之间还有一道鸿沟：产物本身不能直接执行。你不能对一个人或一个模型说”去做一份任务编译文档”，然后期待他自动完成所有环节。目标产物必须被拆开，每一块都得变成一个有人负责、有输入有输出、能独立检查的任务。</p>
+<p>怎么把一个完整的目标产物拆成一张张可执行的任务卡？</p>
+</section>
+<section id="背景为什么这章重要" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="背景为什么这章重要"><span class="header-section-number">9.2</span> 背景：为什么这章重要</h2>
+<p>任务编译链路运行到这一步，已经有了明确的目标产物（第 5 章）。但任务编译能力最终产出的是可执行系统，而不是产物描述。目标产物（target artifact）是”什么”，任务（task）是”怎么做到”。两者之间需要一次拆解（decomposition）。</p>
+<p>这次拆解决定了后续所有执行的质量。拆得太粗，任务依然无法执行；拆得太细，管理成本超过执行收益；拆错方向，任务执行完也凑不出目标产物。拆解的原则只有一个：<strong>任务的集合必须恰好拼回目标产物。</strong> 每一个任务对应产物的一块组成部分，不多不少。</p>
+<p>本章展示的拆解对象是”任务编译文档”——全书的核心产物。但方法适用于任何目标产物。学完本章，你面对任何一个明确的目标产物，都能把它拆成一张任务清单。</p>
+<p>输入：目标产物说明。 输出：任务清单 / 任务卡。</p>
+</section>
+<section id="核心内容" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="核心内容"><span class="header-section-number">9.3</span> 核心内容</h2>
+<section id="第一步拆出产物组成部分" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="第一步拆出产物组成部分"><span class="header-section-number">9.3.1</span> 第一步：拆出产物组成部分</h3>
+<p>目标产物不能直接执行，因为它本身由多个组成部分（component parts）构成。拆解的第一步不是列任务，而是列组成部分。</p>
+<p>以”任务编译文档”为例。一份完整的任务编译文档包含以下组成部分：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>#</th>
+<th>组成部分</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>具体情境</td>
+<td>目标所处的背景、材料、限制和使用场景</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>真实意图</td>
+<td>表层表达背后的期望变化</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>核心问题</td>
+<td>最影响推进的阻塞</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>目标产物</td>
+<td>可交付物的定义</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>可检查标准</td>
+<td>每个字段的通过/未通过标准</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>上下文包</td>
+<td>供执行者使用的信息环境</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>拆解执行任务</td>
+<td>从产物拆出的任务集合</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Workflow</td>
+<td>任务的顺序、依赖、检查点和回退路径</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>执行分配</td>
+<td>每个任务的执行者分配</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>评估反馈</td>
+<td>输出对照标准的检查结果</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>下一版计划</td>
+<td>本轮修正后的版本记录</td>
+</tr>
+</tbody>
+</table>
+<p>拆解原则：<strong>把目标产物当成一个成品，问”这个东西由哪些部分组成”。</strong> 每个部分都应该是一个可独立描述、独立检查、独立交付的块。如果两个部分之间耦合太紧（一个不完成另一个就无法开始），先记下来——那是后面 workflow 编排要处理的事情，不是拆解时回避的理由。</p>
+</section>
+<section id="第二步为每个部分设置一个任务" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored" data-anchor-id="第二步为每个部分设置一个任务"><span class="header-section-number">9.3.2</span> 第二步：为每个部分设置一个任务</h3>
+<p>组成部分和任务不是一回事。组成部分是产物结构（structure），任务是执行动作（action）。每个组成部分都需要一个对应的任务去生成它。</p>
+<p>从上面的结构拆出以下任务：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>#</th>
+<th>任务</th>
+<th>对应产物组成部分</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>记录情境</td>
+<td>具体情境</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>识别真实意图</td>
+<td>真实意图</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>框定核心问题</td>
+<td>核心问题</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>定义目标产物</td>
+<td>目标产物</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>制定可检查标准</td>
+<td>可检查标准</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>构造上下文包</td>
+<td>上下文包</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>拆解执行任务</td>
+<td>拆解执行任务</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>编排 workflow</td>
+<td>Workflow</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>分配执行者</td>
+<td>执行分配</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>评估反馈</td>
+<td>评估反馈</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>形成下一版</td>
+<td>下一版计划</td>
+</tr>
+</tbody>
+</table>
+<p>注意任务 7 和任务 8、9 之间的递归关系。本章负责”拆解执行任务”这个任务——当前正在做的事情就是其中一个组成部分。这不是错误，而是任务编译能力的自指特性：编译任务系统的能力本身也必须用任务系统来编译。</p>
+<p>设置任务的原则：<strong>一个组成部分，一个任务。</strong> 如果一个组成部分太复杂（比如”上下文包”包含子部分），它可以再拆成子任务（sub-tasks），但母任务负责生成这个组成部分的整体。母任务缺失，产物组成部分就缺失。</p>
+</section>
+<section id="第三步给每个任务写输入" class="level3" data-number="9.3.3">
+<h3 data-number="9.3.3" class="anchored" data-anchor-id="第三步给每个任务写输入"><span class="header-section-number">9.3.3</span> 第三步：给每个任务写输入</h3>
+<p>一个任务不能只有名字。名字只告诉执行者”做什么”，但没告诉他”用什么做”。输入（input）是任务的原材料——执行者拿到输入才能开始工作。</p>
+<p>输入来自三个地方：</p>
+<ol type="1">
+<li><strong>上一任务的输出</strong>——链路上的前一个任务产出了什么。</li>
+<li><strong>原始材料</strong>——目标产物之外已经存在的资料、记录、需求。</li>
+<li><strong>外部资源</strong>——标准、模板、参考案例、工具。</li>
+</ol>
+<p>为每个任务写输入：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>任务</th>
+<th>输入</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>记录情境</td>
+<td>模糊目标原文、第 2 章情境模板</td>
+</tr>
+<tr class="even">
+<td>识别真实意图</td>
+<td>情境化目标、第 3 章改写模板</td>
+</tr>
+<tr class="odd">
+<td>框定核心问题</td>
+<td>真实意图、混乱现象清单、第 4 章核心问题模板</td>
+</tr>
+<tr class="even">
+<td>定义目标产物</td>
+<td>核心问题、第 5 章产物定义模板</td>
+</tr>
+<tr class="odd">
+<td>制定可检查标准</td>
+<td>目标产物说明、第 6 章标准模板</td>
+</tr>
+<tr class="even">
+<td>构造上下文包</td>
+<td>可检查标准、零散材料、第 7 章上下文包模板</td>
+</tr>
+<tr class="odd">
+<td>拆解执行任务</td>
+<td>上下文包、本章拆解方法</td>
+</tr>
+<tr class="even">
+<td>编排 workflow</td>
+<td>任务清单、第 9 章 workflow 模板</td>
+</tr>
+<tr class="odd">
+<td>分配执行者</td>
+<td>Workflow、第 10 章分配规则</td>
+</tr>
+<tr class="even">
+<td>评估反馈</td>
+<td>执行结果、可检查标准表、第 11 章反馈模板</td>
+</tr>
+<tr class="odd">
+<td>形成下一版</td>
+<td>评估反馈表、当前任务编译文档、第 12 章版本记录模板</td>
+</tr>
+</tbody>
+</table>
+<p>写输入的原则：<strong>输入必须可获取。</strong> 如果一个输入在当前阶段不存在，上一个任务还没有完成，那么这个任务就不应该开始。输入缺失本身就是一种阻塞信号——说明链路有缺口。</p>
+</section>
+<section id="第四步给每个任务写输出" class="level3" data-number="9.3.4">
+<h3 data-number="9.3.4" class="anchored" data-anchor-id="第四步给每个任务写输出"><span class="header-section-number">9.3.4</span> 第四步：给每个任务写输出</h3>
+<p>输出（output）是任务完成后的产物。没有明确的输出，就无法判断任务是否完成，也无法判断输出是否合格。</p>
+<p>输出必须是<strong>可检查的对象（checkable artifact）</strong>——一段文字、一张表、一份文档、一个决策记录。不能是”理解了”、“清楚了”这类心理状态。</p>
+<p>为每个任务写输出：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>任务</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>记录情境</td>
+<td>一段情境描述，包含背景、材料、限制、使用场景</td>
+</tr>
+<tr class="even">
+<td>识别真实意图</td>
+<td>一句真实意图陈述，格式：“真实意图是：______”</td>
+</tr>
+<tr class="odd">
+<td>框定核心问题</td>
+<td>一句核心问题陈述，格式：“核心问题是：______”</td>
+</tr>
+<tr class="even">
+<td>定义目标产物</td>
+<td>一段产物说明，包含产物名称、使用者、使用方式</td>
+</tr>
+<tr class="odd">
+<td>制定可检查标准</td>
+<td>一张可检查标准表，每个字段有合格状态</td>
+</tr>
+<tr class="even">
+<td>构造上下文包</td>
+<td>一份上下文包，包含目标、情境、信息、材料、输出要求、判断标准、边界、不确定项</td>
+</tr>
+<tr class="odd">
+<td>拆解执行任务</td>
+<td>一张任务清单或一组任务卡</td>
+</tr>
+<tr class="even">
+<td>编排 workflow</td>
+<td>一张 workflow 图或表，含顺序、依赖、检查点、回退路径</td>
+</tr>
+<tr class="odd">
+<td>分配执行者</td>
+<td>一张执行分配表，每个任务标注执行者类型</td>
+</tr>
+<tr class="even">
+<td>评估反馈</td>
+<td>一张评估反馈表，标注通过项、失败项、修正规则</td>
+</tr>
+<tr class="odd">
+<td>形成下一版</td>
+<td>一个版本记录，标注版本号、修改项、下一版计划</td>
+</tr>
+</tbody>
+</table>
+<p>写输出的原则：<strong>输出必须能作为下一任务的输入。</strong> 每一个任务的输出都应该被后续某个任务使用。如果一个任务的输出没有任何后续用途，这个任务可能不需要存在。</p>
+</section>
+<section id="第五步形成任务清单或任务卡" class="level3" data-number="9.3.5">
+<h3 data-number="9.3.5" class="anchored" data-anchor-id="第五步形成任务清单或任务卡"><span class="header-section-number">9.3.5</span> 第五步：形成任务清单或任务卡</h3>
+<p>前三步完成后，每个任务都有了输入和输出。这时有两种呈现形式：</p>
+<p><strong>任务清单（Task List）</strong>：一个平面列表，每个任务只有名字、输入、输出。适合快速概览。</p>
+<pre><code>任务编号：T01
+任务名称：记录情境
+输入：模糊目标原文、情境模板
+输出：情境描述</code></pre>
+<p><strong>任务卡（Task Card）</strong>：一个独立卡片，包含更完整的字段。适合分配给具体执行者。</p>
+<pre><code>╔════════════════════════════════════════╗
+║  任务卡                               ║
+║                                        ║
+║  任务名称：记录情境                    ║
+║  任务编号：T01                         ║
+║  所属产物组成部分：具体情境            ║
+║                                        ║
+║  输入：                                ║
+║  - 模糊目标原文                        ║
+║  - 第 2 章情境模板                     ║
+║                                        ║
+║  动作描述：                            ║
+║  按模板记录当前背景、已有材料、        ║
+║  限制条件和结果使用场景                ║
+║                                        ║
+║  输出：                                ║
+║  - 一段情境描述                        ║
+║                                        ║
+║  合格标准：                            ║
+║  - 四个字段全部填写                    ║
+║  - 描述可被后续任务直接使用            ║
+║                                        ║
+║  预计耗时：15 分钟                     ║
+╚════════════════════════════════════════╝</code></pre>
+<p>任务卡比任务清单多两个字段：</p>
+<ol type="1">
+<li><strong>动作描述（Action Description）</strong>：任务的核心操作过程。不是”怎么做”的详细步骤，而是执行方向。“按模板填充”比”写一个情境描述”更可执行。</li>
+<li><strong>合格标准（Acceptance Criteria）</strong>：输出满足什么条件才算合格。这等于把第 6 章的可检查标准下沉到了每个任务级别。</li>
+</ol>
+<p>任务卡的使用场景：任务要分配给不同执行者（人、模型、工具），且执行者需要独立理解任务。任务清单的使用场景：给自己用，快速确认链路完整。</p>
+</section>
+<section id="任务卡模板" class="level3" data-number="9.3.6">
+<h3 data-number="9.3.6" class="anchored" data-anchor-id="任务卡模板"><span class="header-section-number">9.3.6</span> 任务卡模板</h3>
+<p>以下是一个通用的任务卡模板，可以直接复制使用：</p>
+<pre><code># 任务卡
+
+## 基本信息
+- **任务名称**：______
+- **任务编号**：______
+- **所属产物组成部分**：______
+
+## 输入
+- ______
+- ______
+
+## 动作描述
+______
+
+## 输出
+- ______
+
+## 合格标准
+- [ ] ______
+- [ ] ______
+
+## 预计耗时
+______</code></pre>
+</section>
+<section id="拆解的正确性检查" class="level3" data-number="9.3.7">
+<h3 data-number="9.3.7" class="anchored" data-anchor-id="拆解的正确性检查"><span class="header-section-number">9.3.7</span> 拆解的正确性检查</h3>
+<p>完成拆解后，用三个问题检查：</p>
+<ol type="1">
+<li><strong>完整性（Completeness）</strong>：所有任务卡加起来，是否恰好覆盖目标产物的所有组成部分？有没有遗漏？有没有多余？</li>
+<li><strong>独立性（Independence）</strong>：每个任务是否有独立的输入和输出？任务之间是否过度耦合？（耦合不是错误，但需要标记给 workflow 处理。）</li>
+<li><strong>可检查性（Checkability）</strong>：每个任务的输出是否可检查？有没有”理解了”、“搞清楚了”这类不可检查的输出？</li>
+</ol>
+<p>检验刚才的拆解：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>检查项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>完整性</td>
+<td>11 个任务覆盖任务编译文档的 11 个组成部分，没有遗漏</td>
+</tr>
+<tr class="even">
+<td>独立性</td>
+<td>每个任务都有独立的输入和输出，T09 依赖 T08 的输出，T10 依赖 T05 的标准——依赖合理，已在输入中标注</td>
+</tr>
+<tr class="odd">
+<td>可检查性</td>
+<td>每个输出都是文字、表格或文档，无不可检查的输出</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="常见失败与修正" class="level3" data-number="9.3.8">
+<h3 data-number="9.3.8" class="anchored" data-anchor-id="常见失败与修正"><span class="header-section-number">9.3.8</span> 常见失败与修正</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 23%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>失败模式</th>
+<th>表现</th>
+<th>修正动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>任务和组成部分混为一谈</td>
+<td>“任务就是记录情境”——把组成部分直接当任务名，没写输入和输出</td>
+<td>把组成部分当成产物块，单独写任务卡补充输入、动作、输出</td>
+</tr>
+<tr class="even">
+<td>任务太粗</td>
+<td>只拆出 2-3 个任务，每个任务内部仍然不可执行</td>
+<td>回到目标产物结构，列出所有组成部分，一个部分一个任务</td>
+</tr>
+<tr class="odd">
+<td>任务太细</td>
+<td>拆出 30+ 个任务，管理成本超过执行收益</td>
+<td>合并同类型任务，用”组成部分”作为拆解粒度，子任务做内部注释</td>
+</tr>
+<tr class="even">
+<td>输入无法获取</td>
+<td>任务写了一个”需要上一版反馈”，但上一版还不存在</td>
+<td>调整任务顺序或补充上游任务</td>
+</tr>
+<tr class="odd">
+<td>输出不可检查</td>
+<td>“输出：理解了问题”</td>
+<td>把心理状态改成可交付产物（文字描述、表格、文档）</td>
+</tr>
+<tr class="even">
+<td>遗漏了递归任务</td>
+<td>拆了所有除了”拆解任务”本身</td>
+<td>加上”拆解执行任务”这个任务，承认自指</td>
+</tr>
+<tr class="odd">
+<td>任务卡没有合格标准</td>
+<td>任务卡只有输入和输出，执行者不知道做到什么程度算完</td>
+<td>补充合格标准，参考第 6 章的方法</td>
+</tr>
+<tr class="even">
+<td>产物组成部分没有穷尽</td>
+<td>拆完后发现还有一个块没有任务对应</td>
+<td>回到产物结构，补充组成部分，再补充任务</td>
+</tr>
+</tbody>
+</table>
+<p>每一次修正都回到目标产物本身：产物结构是不是完整？组成部分有没有遗漏？如果目标产物变了，任务清单必须重新拆解。</p>
+</section>
+</section>
+<section id="例子与实践" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="例子与实践"><span class="header-section-number">9.4</span> 例子与实践</h2>
+<p>场景：你已经完成了第 1—7 章的所有工作。现在面前的目标产物是”一份任务编译文档”，需要把它拆成任务卡，分配给不同执行者。</p>
+<p>演示拆解过程：</p>
+<section id="第一步拆产物组成部分" class="level3" data-number="9.4.1">
+<h3 data-number="9.4.1" class="anchored" data-anchor-id="第一步拆产物组成部分"><span class="header-section-number">9.4.1</span> 第一步：拆产物组成部分</h3>
+<p>打开第 1 章的任务编译文档空白模板，逐项检查每个组成部分。确认完整的产物包含 11 个组成部分（如上面的表格所示）。</p>
+</section>
+<section id="第二步为每个部分设任务" class="level3" data-number="9.4.2">
+<h3 data-number="9.4.2" class="anchored" data-anchor-id="第二步为每个部分设任务"><span class="header-section-number">9.4.2</span> 第二步：为每个部分设任务</h3>
+<p>建立 11 个任务，每个任务的编号为 T01—T11。任务名称使用动宾结构：“记录情境”、“识别真实意图”、“框定核心问题”……</p>
+<p>任务 T07 是”拆解执行任务”——也就是当前在做的事情。这个任务会在本章完成后，输出剩下的 T08—T11 任务卡和整张任务清单。</p>
+</section>
+<section id="第三步写输入" class="level3" data-number="9.4.3">
+<h3 data-number="9.4.3" class="anchored" data-anchor-id="第三步写输入"><span class="header-section-number">9.4.3</span> 第三步：写输入</h3>
+<p>检查每个任务的外部依赖。以 T03（框定核心问题）为例：</p>
+<ul>
+<li>输入 1：T02（识别真实意图）的输出——真实意图陈述</li>
+<li>输入 2：第 4 章的核心问题模板</li>
+<li>输入 3：当前收集到的所有混乱现象</li>
+</ul>
+<p>如果 T02 没有完成，T03 没有输入，不能开始。这个依赖关系记录在任务卡上，后面 workflow 编排时使用。</p>
+</section>
+<section id="第四步写输出" class="level3" data-number="9.4.4">
+<h3 data-number="9.4.4" class="anchored" data-anchor-id="第四步写输出"><span class="header-section-number">9.4.4</span> 第四步：写输出</h3>
+<p>为每个任务明确写出一件可交付物。以 T06（构造上下文包）为例：</p>
+<ul>
+<li>输出：一份上下文包，包含 8 个字段：任务目标、当前情境、已知信息、输入材料、输出要求、判断标准、边界限制、不确定项。</li>
+<li>合格标准：所有 8 个字段填写完整；输出可以被 T07（拆解执行任务）直接使用。</li>
+</ul>
+</section>
+<section id="第五步形成任务卡" class="level3" data-number="9.4.5">
+<h3 data-number="9.4.5" class="anchored" data-anchor-id="第五步形成任务卡"><span class="header-section-number">9.4.5</span> 第五步：形成任务卡</h3>
+<p>以下是一个完整的任务卡示例，对应 T04（定义目标产物）：</p>
+<pre><code># 任务卡
+
+## 基本信息
+- **任务名称**：定义目标产物
+- **任务编号**：T04
+- **所属产物组成部分**：目标产物
+
+## 输入
+- 核心问题陈述（来自 T03）
+- 第 5 章产物定义模板
+- 上一轮的产物记录（如有）
+
+## 动作描述
+根据核心问题确定最终要交付什么、给谁用、怎么用。
+按模板填写产物名称、产物使用者、产物使用方式。
+
+## 输出
+- 目标产物说明
+  - 产物名称：______
+  - 产物使用者：______
+  - 产物使用方式：______
+
+## 合格标准
+- [ ] 产物名称是一个具体可交付物，不是抽象概念
+- [ ] 产物使用者是具体的角色（人、模型、工具）
+- [ ] 产物使用方式描述了使用者的具体动作
+- [ ] 核心问题解决后，目标产物可以直接交付
+
+## 预计耗时
+10 分钟</code></pre>
+<p>按同样的方式，为 T01—T11 分别生成任务卡，形成完整的任务清单。</p>
+<p><strong>练习</strong>：假设你的目标产物是”一份项目启动报告”，包含以下组成部分： - 项目背景 - 核心目标 - 关键风险 - 执行计划 - 资源需求 - 验收标准 - 时间节点</p>
+<p>请完成以下三个动作：</p>
+<ol type="1">
+<li>拆出组成部分，为每个部分生成一个任务</li>
+<li>为每个任务写输入和输出</li>
+<li>选择一个任务，填写完整的任务卡</li>
+</ol>
+<p>自我检查：</p>
+<ol type="1">
+<li>任务数量是否等于组成部分数量？</li>
+<li>每个任务的输入是否可以获取？（如果某个输入当前不存在，标注为”依赖前置任务”）</li>
+<li>每个任务的输出是否是具体可检查的对象？</li>
+<li>所有任务卡加起来，能否完整拼回目标产物？</li>
+</ol>
+<p>额外练习——拆解以下目标产物之一：</p>
+<ul>
+<li>“一份产品技术方案”</li>
+<li>“一个用户手册框架”</li>
+<li>“一套自动化测试用例”</li>
+</ul>
+<p>选择一个产物，重复上面的五步流程。</p>
+</section>
+</section>
+<section id="小结" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="小结"><span class="header-section-number">9.5</span> 小结</h2>
+<p>目标产物只是”什么”，任务才是”怎么做到”。本章展示了如何把一个完整的目标产物（任务编译文档）拆解成 11 个组成部分，为每个组成部分生成一个任务，再为每个任务写输入、动作和输出，最终形成任务卡。</p>
+<p>这个拆解过程建立了从”产物”到”可执行单元”的桥梁。每一个任务对应产物的一块组成部分，不多不少。任务卡不仅告诉执行者做什么，还告诉他用什么做、做到什么程度算完。</p>
+<p>下一章（第 9 章）将把这一张张任务卡编排成可执行的 workflow——确定先后顺序、标出依赖关系、加入检查点和失败回退路径。任务清单只是零件，workflow 才是运转的机器。</p>
+</section>
+<section id="从业者输出" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="从业者输出"><span class="header-section-number">9.6</span> 从业者输出</h2>
+<p>读者学完本章后，能完成以下三项产物：</p>
+<ol type="1">
+<li><strong>目标产物结构拆解</strong>：把一个目标产物拆成组成部分，每个部分对应一个任务。</li>
+<li><strong>任务清单</strong>：包含任务名称、输入、输出的平面清单。</li>
+<li><strong>任务卡</strong>：至少一个完整填写的任务卡，包含基本信息、输入、动作描述、输出、合格标准和预计耗时。</li>
+</ol>
+<p>模板：</p>
+<pre><code>## 目标产物结构拆解
+
+### 目标产物名称
+______
+
+### 产物组成部分
+| # | 组成部分 | 说明 |
+|---|----------|------|
+| 1 | ______ | ______ |
+| 2 | ______ | ______ |
+
+### 任务清单
+| # | 任务名称 | 输入 | 输出 |
+|---|----------|------|------|
+| 1 | ______ | ______ | ______ |
+| 2 | ______ | ______ | ______ |
+
+### 任务卡示例
+# 任务卡
+## 基本信息
+- **任务名称**：______
+- **任务编号**：______
+- **所属产物组成部分**：______
+## 输入
+- ______
+## 动作描述
+______
+## 输出
+- ______
+## 合格标准
+- [ ] ______
+## 预计耗时
+______</code></pre>
+<p>自我检查清单：</p>
+<ul class="task-list">
+<li><label><input type="checkbox">任务数量等于目标产物的组成部分数量</label></li>
+<li><label><input type="checkbox">每个任务都有明确的输入和输出</label></li>
+<li><label><input type="checkbox">每个输出都是可检查的具体对象（文字、表格、文档）</label></li>
+<li><label><input type="checkbox">所有任务卡加起来恰好拼回目标产物</label></li>
+<li><label><input type="checkbox">没有”理解了”、“搞清楚了”这类不可检查的输出</label></li>
+<li><label><input type="checkbox">每个任务的输入在当前阶段是可获取的</label></li>
+<li><label><input type="checkbox">任务卡包含了合格标准</label></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-07-context-package.html" class="pagination-link" aria-label="把材料整理成上下文包（From Material Pile to Context Package）">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">把材料整理成上下文包（From Material Pile to Context Package）</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-09-workflow.html" class="pagination-link" aria-label="把任务清单编排成 Workflow（From Task List to Workflow）">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">把任务清单编排成 Workflow（From Task List to Workflow）</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

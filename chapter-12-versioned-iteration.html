@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; 把一次编译沉淀为下一轮版本（From One Compilation to Next Version） – 任务编译能力</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./summary.html" rel="next">
+<link href="./chapter-11-evaluation-feedback.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f418161beb48e0141c760e455f12af2c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-95edd58b3b27b9774827898c46d4f452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8fd8d5ae0c9443bae954c065c7c237ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-95edd58b3b27b9774827898c46d4f452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-11-evaluation-feedback.html">第三部分：从执行结果到持续修正</a></li><li class="breadcrumb-item"><a href="./chapter-12-versioned-iteration.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">把一次编译沉淀为下一轮版本（From One Compilation to Next Version）</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">任务编译能力</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">导论：任务编译能力是什么（What Is Task Compilation Capability）</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01-task-compilation-document.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">把模糊目标变成任务编译文档（From Ambiguous Goal to Task Compilation Document）</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">第一部分：从模糊目标到清晰产物</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02-contextualize-ambiguous-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">把模糊目标放回具体情境（Contextualizing Ambiguous Goals）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03-real-intent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">把表层表达改写成真实意图（From Surface Expression to Real Intent）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04-core-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">把混乱现象收束成核心问题（Converging Chaos into Core Problem）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05-target-artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">把真实意图定义成目标产物（From Real Intent to Target Artifact）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">第二部分：从目标产物到可执行任务系统</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06-checkable-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">把抽象目标改写成可检查标准（From Abstract Goal to Checkable Criteria）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07-context-package.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">把材料整理成上下文包（From Material Pile to Context Package）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08-task-cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">把目标产物拆成任务（From Target Artifact to Task Cards）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09-workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">把任务清单编排成 Workflow（From Task List to Workflow）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10-execution-allocation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">把任务分配给模型、工具和人（Allocating Tasks to Models, Tools, and Humans）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">第三部分：从执行结果到持续修正</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11-evaluation-feedback.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">把输出结果放入评估反馈（From Output to Evaluation Feedback）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12-versioned-iteration.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">把一次编译沉淀为下一轮版本（From One Compilation to Next Version）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">总结：从模糊目标到可执行系统</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#本章问题" id="toc-本章问题" class="nav-link active" data-scroll-target="#本章问题"><span class="header-section-number">13.1</span> 本章问题</a></li>
+  <li><a href="#背景为什么这章重要" id="toc-背景为什么这章重要" class="nav-link" data-scroll-target="#背景为什么这章重要"><span class="header-section-number">13.2</span> 背景：为什么这章重要</a></li>
+  <li><a href="#核心内容" id="toc-核心内容" class="nav-link" data-scroll-target="#核心内容"><span class="header-section-number">13.3</span> 核心内容</a>
+  <ul class="collapse">
+  <li><a href="#版本升级的基本逻辑" id="toc-版本升级的基本逻辑" class="nav-link" data-scroll-target="#版本升级的基本逻辑"><span class="header-section-number">13.3.1</span> 版本升级的基本逻辑</a></li>
+  <li><a href="#一份需要升级的任务编译文档" id="toc-一份需要升级的任务编译文档" class="nav-link" data-scroll-target="#一份需要升级的任务编译文档"><span class="header-section-number">13.3.2</span> 一份需要升级的任务编译文档</a></li>
+  <li><a href="#执行五步升级操作" id="toc-执行五步升级操作" class="nav-link" data-scroll-target="#执行五步升级操作"><span class="header-section-number">13.3.3</span> 执行五步升级操作</a></li>
+  <li><a href="#版本日志的通用结构" id="toc-版本日志的通用结构" class="nav-link" data-scroll-target="#版本日志的通用结构"><span class="header-section-number">13.3.4</span> 版本日志的通用结构</a></li>
+  <li><a href="#版本思维的深层含义" id="toc-版本思维的深层含义" class="nav-link" data-scroll-target="#版本思维的深层含义"><span class="header-section-number">13.3.5</span> 版本思维的深层含义</a></li>
+  <li><a href="#常见失败与修正" id="toc-常见失败与修正" class="nav-link" data-scroll-target="#常见失败与修正"><span class="header-section-number">13.3.6</span> 常见失败与修正</a></li>
+  </ul></li>
+  <li><a href="#例子与实践" id="toc-例子与实践" class="nav-link" data-scroll-target="#例子与实践"><span class="header-section-number">13.4</span> 例子与实践</a>
+  <ul class="collapse">
+  <li><a href="#完整示例从-v1-到-v2" id="toc-完整示例从-v1-到-v2" class="nav-link" data-scroll-target="#完整示例从-v1-到-v2"><span class="header-section-number">13.4.1</span> 完整示例：从 v1 到 v2</a></li>
+  <li><a href="#练习升级一份任务编译到-v2" id="toc-练习升级一份任务编译到-v2" class="nav-link" data-scroll-target="#练习升级一份任务编译到-v2"><span class="header-section-number">13.4.2</span> 练习：升级一份任务编译到 v2</a></li>
+  </ul></li>
+  <li><a href="#小结" id="toc-小结" class="nav-link" data-scroll-target="#小结"><span class="header-section-number">13.5</span> 小结</a></li>
+  <li><a href="#从业者输出" id="toc-从业者输出" class="nav-link" data-scroll-target="#从业者输出"><span class="header-section-number">13.6</span> 从业者输出</a>
+  <ul class="collapse">
+  <li><a href="#任务编译版本记录模板" id="toc-任务编译版本记录模板" class="nav-link" data-scroll-target="#任务编译版本记录模板"><span class="header-section-number">13.6.1</span> 任务编译版本记录模板</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-11-evaluation-feedback.html">第三部分：从执行结果到持续修正</a></li><li class="breadcrumb-item"><a href="./chapter-12-versioned-iteration.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">把一次编译沉淀为下一轮版本（From One Compilation to Next Version）</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">把一次编译沉淀为下一轮版本（From One Compilation to Next Version）</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="本章问题" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="本章问题"><span class="header-section-number">13.1</span> 本章问题</h2>
+<p>你手上有一份刚刚编译完成的任务文档——情境写好了，意图写清了，问题框定了，产物定义了，标准可检查了，上下文整理好了，任务拆出来了，workflow 编排好了，执行分配好了，评估反馈也做完了。这份文档看起来是完整的。但你真的相信它能直接指导下一次执行吗？每次执行的情境都不一样，每次执行都会遇到预期之外的问题，每次执行都会发现当初的编译遗漏了什么。</p>
+<p>任务编译文档不是完工图纸。它不是一次性计划（one-time plan），它是一个可修正版本（revisable version）。每次执行产出的评估反馈表（第 11 章），不是用来存档的，而是用来生成下一轮版本的原材料。</p>
+<p>本章要解决的问题是：<strong>如何基于评估反馈，把一次编译升级为下一轮版本，而不是推倒重来</strong>。</p>
+</section>
+<section id="背景为什么这章重要" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="背景为什么这章重要"><span class="header-section-number">13.2</span> 背景：为什么这章重要</h2>
+<p>从业者最常犯的错误是以下两种：</p>
+<p>第一种是”跑完一次就归档”——把任务编译文档当成一次性的交付物。执行完了，文档就收起来了。下次遇到类似任务，重新从零开始编译。每一次都重复同样的弯路。</p>
+<p>第二种是”发现问题就重来”——拿到反馈后发现不少地方不准确，于是放弃整份文档，重新编译。这等于每次迭代都在丢弃已有的有效信息。</p>
+<p>这两种错误的本质是同一个：<strong>没有把任务编译系统本身当作一个需要版本管理的产物</strong>。</p>
+<p>任务编译文档的价值不在于第一次写得多完美，而在于它能随着执行不断修正——每一次失败都被记录、被分析、被用来升级下一版标准。一个经历了三轮迭代的任务编译文档，比一份从头精心设计但从未被检验的文档可靠得多。</p>
+<p><strong>输入</strong>：本轮任务编译文档 + 评估反馈表（第 11 章产物）。</p>
+<p><strong>输出</strong>：下一轮任务编译文档（v2） + 版本修正记录（Version Revision Log）。</p>
+<p><strong>取舍</strong>：什么时候应该创建新版本，而不是在当前版本上原位修改？答案是：当修正涉及标准变化、任务增减或 workflow 结构调整时，必须创建新版本。只有纯错别字或格式调整可以在原位上改。</p>
+</section>
+<section id="核心内容" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="核心内容"><span class="header-section-number">13.3</span> 核心内容</h2>
+<section id="版本升级的基本逻辑" class="level3" data-number="13.3.1">
+<h3 data-number="13.3.1" class="anchored" data-anchor-id="版本升级的基本逻辑"><span class="header-section-number">13.3.1</span> 版本升级的基本逻辑</h3>
+<p>版本升级不是”从头再来”，而是基于现有版本的五步操作：</p>
+<ol type="1">
+<li><strong>保留有效部分</strong>（Keep Valid Parts）——经过检验仍然正确的编译字段，不修改。</li>
+<li><strong>删除无效部分</strong>（Remove Invalid Parts）——经过检验确定不正确的编译字段，移除。</li>
+<li><strong>修改不清楚的标准</strong>（Revise Unclear Criteria）——标准模糊导致无法判断通过/未通过的，补充或改写。</li>
+<li><strong>补充缺失的上下文</strong>（Add Missing Context）——执行过程中发现信息不足的，补充上下文。</li>
+<li><strong>生成下一轮版本</strong>（Generate Next Version）——合并以上操作，形成新版本，记录版本日志。</li>
+</ol>
+<p>这五步操作有一份对应的决策表：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">操作</th>
+<th style="text-align: left;">何时执行</th>
+<th style="text-align: left;">影响范围</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">保留</td>
+<td style="text-align: left;">评估反馈表中标记为”通过”且执行过程无异常</td>
+<td style="text-align: left;">整段保留，不修改</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">删除</td>
+<td style="text-align: left;">评估反馈表中标记为”失败”且判断为核心错误方向</td>
+<td style="text-align: left;">删除对应字段内容</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">修改</td>
+<td style="text-align: left;">标准被判定为”模糊、无法判断”</td>
+<td style="text-align: left;">改写可检查标准中的对应条目</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">补充</td>
+<td style="text-align: left;">执行中遇到了文档未覆盖的信息需求</td>
+<td style="text-align: left;">补充到上下文包或任务描述中</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">生成新版本</td>
+<td style="text-align: left;">以上四项操作全部完成</td>
+<td style="text-align: left;">更新版本号，写入版本修正记录</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="一份需要升级的任务编译文档" class="level3" data-number="13.3.2">
+<h3 data-number="13.3.2" class="anchored" data-anchor-id="一份需要升级的任务编译文档"><span class="header-section-number">13.3.2</span> 一份需要升级的任务编译文档</h3>
+<p>以下是一份 v1 任务编译文档的核心字段。它完成了目标编译的基本动作，但在执行后暴露出若干问题。</p>
+<section id="v1-任务编译文档关键字段" class="level4" data-number="13.3.2.1">
+<h4 data-number="13.3.2.1" class="anchored" data-anchor-id="v1-任务编译文档关键字段"><span class="header-section-number">13.3.2.1</span> v1 任务编译文档（关键字段）</h4>
+<p><strong>原始模糊目标</strong>：为公司知识库建立一套持续维护机制。</p>
+<p><strong>具体情境</strong>： - 目标来源：CTO 提出的团队基础设施建设需求。 - 当前状态：知识库已有初始内容，但缺乏维护规范，半年后内容过时率达到 60%。 - 已有材料：现有知识库导出文件、团队文档使用记录、Confluence 和 Notion 的使用历史。 - 限制条件：不能增加专职维护人员，维护工作由各团队兼职完成。 - 结果使用场景：用于指导各团队日常更新和季度审核。</p>
+<p><strong>真实意图</strong>：把从”知识库无人维护、内容逐渐过时”的状态，转变为”知识库有明确维护规范和检查机制、内容过时率低于 10%“的状态。</p>
+<p><strong>核心问题</strong>：知识库缺乏维护标准（谁来维护、更新什么、多久更新一次、如何检查更新质量）。</p>
+<p><strong>目标产物</strong>：一份知识库维护规范文档 + 一份季度审核检查清单。</p>
+<p><strong>可检查标准（v1）</strong>：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">检查项</th>
+<th style="text-align: left;">合格标准</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">维护规范</td>
+<td style="text-align: left;">包含维护人员、更新频率、更新流程、格式要求</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">审核清单</td>
+<td style="text-align: left;">包含检查项、检查频率、检查方法、不合格处理方式</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">团队覆盖</td>
+<td style="text-align: left;">覆盖所有有知识库权限的团队</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">执行成本</td>
+<td style="text-align: left;">每人每周不超过 30 分钟</td>
+</tr>
+</tbody>
+</table>
+<p><strong>上下文包（v1）</strong>： - 任务目标：制定知识库维护规范和审核清单。 - 当前情境：见”具体情境”。 - 已知信息：现有知识库内容按部门分类；内容过时主要发生在技术文档和流程文档上。 - 输入材料：现有知识库内容统计、团队反馈记录。 - 输出要求：维护规范 + 审核清单。 - 判断标准：见”可检查标准”。 - 边界限制：不涉及知识库平台迁移和工具更换。 - 不确定项：各团队对维护规范的态度；什么是”过时”的判定标准。</p>
+<p><strong>任务清单（v1）</strong>：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">任务</th>
+<th style="text-align: left;">输入</th>
+<th style="text-align: left;">输出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">调查各团队现有维护方式</td>
+<td style="text-align: left;">现有知识库使用记录</td>
+<td style="text-align: left;">维护现状调查报告</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">制定维护规范初稿</td>
+<td style="text-align: left;">调查结果</td>
+<td style="text-align: left;">维护规范 v1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">制定审核清单初稿</td>
+<td style="text-align: left;">调查结果</td>
+<td style="text-align: left;">审核清单 v1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">征集各团队反馈</td>
+<td style="text-align: left;">规范 + 清单</td>
+<td style="text-align: left;">反馈汇总</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">修改定稿</td>
+<td style="text-align: left;">反馈汇总</td>
+<td style="text-align: left;">维护规范定稿</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">发布并通知各团队</td>
+<td style="text-align: left;">定稿</td>
+<td style="text-align: left;">发布通知</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Workflow（v1）</strong>：</p>
+<pre><code>调查现状 → 制定规范 → 制定清单 → 征集反馈 → 修改定稿 → 发布通知
+
+回退规则：
+- 调查不足以制定规范 → 补充调查
+- 反馈与规范冲突过大 → 调整规范核心条款</code></pre>
+<p><strong>执行分配表（v1）</strong>：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">任务</th>
+<th style="text-align: left;">执行者</th>
+<th style="text-align: left;">理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">调查现有维护方式</td>
+<td style="text-align: left;">人</td>
+<td style="text-align: left;">需要与各团队沟通</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">制定维护规范初稿</td>
+<td style="text-align: left;">模型 + 人</td>
+<td style="text-align: left;">模型起草，人调整</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">制定审核清单初稿</td>
+<td style="text-align: left;">模型 + 人</td>
+<td style="text-align: left;">模型起草，人调整</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">征集各团队反馈</td>
+<td style="text-align: left;">人</td>
+<td style="text-align: left;">需要协调和沟通</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">修改定稿</td>
+<td style="text-align: left;">人</td>
+<td style="text-align: left;">涉及团队间利益平衡</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">发布通知</td>
+<td style="text-align: left;">人 + 工具</td>
+<td style="text-align: left;">人写通知，工具分发</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="评估反馈结果v1-执行后" class="level4" data-number="13.3.2.2">
+<h4 data-number="13.3.2.2" class="anchored" data-anchor-id="评估反馈结果v1-执行后"><span class="header-section-number">13.3.2.2</span> 评估反馈结果（v1 执行后）</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">检查项</th>
+<th style="text-align: left;">结果</th>
+<th style="text-align: left;">失败原因</th>
+<th style="text-align: left;">修正规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">维护规范包含人员</td>
+<td style="text-align: left;">通过</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">维护规范包含更新频率</td>
+<td style="text-align: left;">通过</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">维护规范包含更新流程</td>
+<td style="text-align: left;">通过</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">维护规范包含格式要求</td>
+<td style="text-align: left;">未通过</td>
+<td style="text-align: left;">格式要求过于笼统，只写了”按模板更新”，没有定义哪些字段是必填的</td>
+<td style="text-align: left;">补充必填字段定义和填写示例</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">审核清单可操作</td>
+<td style="text-align: left;">未通过</td>
+<td style="text-align: left;">清单中的”检查内容是否过时”无法操作——没有定义”过时”的判定标准</td>
+<td style="text-align: left;">补充过时判定标准：超过 6 个月未更新的内容标记为”待审核”，超过 12 个月未更新的标记为”已过时”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">团队覆盖完整</td>
+<td style="text-align: left;">未通过</td>
+<td style="text-align: left;">调查时只覆盖了 3 个核心团队，遗漏了数据团队和设计团队</td>
+<td style="text-align: left;">补充覆盖范围，增加数据团队和设计团队的维护规范适配</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">执行成本达标</td>
+<td style="text-align: left;">未通过</td>
+<td style="text-align: left;">实际执行中，各团队反映维护周期（每周 30 分钟）过高，实际需要改为每两周一次集中维护</td>
+<td style="text-align: left;">调整更新频率为每两周一次，降低单次维护压力</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="执行五步升级操作" class="level3" data-number="13.3.3">
+<h3 data-number="13.3.3" class="anchored" data-anchor-id="执行五步升级操作"><span class="header-section-number">13.3.3</span> 执行五步升级操作</h3>
+<p>现在拿到 v1 文档和评估反馈表，执行五步操作。</p>
+<section id="第一步保留有效部分" class="level4" data-number="13.3.3.1">
+<h4 data-number="13.3.3.1" class="anchored" data-anchor-id="第一步保留有效部分"><span class="header-section-number">13.3.3.1</span> 第一步：保留有效部分</h4>
+<p>评估反馈中”通过”的条目保留不动：</p>
+<ul>
+<li>维护规范包含人员（保留）</li>
+<li>维护规范包含更新频率（保留——但频率值被修改，见第五步）</li>
+<li>维护规范包含更新流程（保留）</li>
+<li>调查任务和制定任务本身的方法论（保留）</li>
+</ul>
+<p>其余”未通过”的条目进入删除、修改或补充阶段。</p>
+</section>
+<section id="第二步删除无效部分" class="level4" data-number="13.3.3.2">
+<h4 data-number="13.3.3.2" class="anchored" data-anchor-id="第二步删除无效部分"><span class="header-section-number">13.3.3.2</span> 第二步：删除无效部分</h4>
+<p>删除的内容包括：</p>
+<ul>
+<li>v1 中”格式要求”的原始描述：“按模板更新”——太笼统，无法检查。</li>
+<li>v1 审核清单中”检查内容是否过时”这一检查项——不是因为这项任务不该存在，而是因为它的描述方式让执行者无法判断。</li>
+<li>v1 的团队覆盖范围描述——只覆盖了 3 个团队，而实际需要 5 个。</li>
+</ul>
+<p>注意：删除不是”放弃任务”，而是”替换为更精确的描述”。删除后要立刻补充。</p>
+</section>
+<section id="第三步修改不清楚的标准" class="level4" data-number="13.3.3.3">
+<h4 data-number="13.3.3.3" class="anchored" data-anchor-id="第三步修改不清楚的标准"><span class="header-section-number">13.3.3.3</span> 第三步：修改不清楚的标准</h4>
+<p>根据失败原因，修改可检查标准：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">检查项</th>
+<th style="text-align: left;">v1 标准</th>
+<th style="text-align: left;">v2 标准</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">格式要求</td>
+<td style="text-align: left;">按模板更新</td>
+<td style="text-align: left;">每个文档必须包含：标题、维护人、最后更新日期、所属团队、内容正文（不少于 200 字）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">过时判定</td>
+<td style="text-align: left;">检查内容是否过时</td>
+<td style="text-align: left;">内容最近更新超过 6 个月 → 标记”待审核”；超过 12 个月 → 标记”已过时”并通知维护人</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">团队覆盖</td>
+<td style="text-align: left;">覆盖所有有知识库权限的团队</td>
+<td style="text-align: left;">覆盖团队列表：研发团队、产品团队、数据团队、设计团队、运营团队</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="第四步补充缺失的上下文" class="level4" data-number="13.3.3.4">
+<h4 data-number="13.3.3.4" class="anchored" data-anchor-id="第四步补充缺失的上下文"><span class="header-section-number">13.3.3.4</span> 第四步：补充缺失的上下文</h4>
+<p>v1 上下文包中的”不确定项”写的是”各团队对维护规范的态度；什么是’过时’的判定标准”。执行后，“态度”问题有了反馈（调整频率），“过时”问题也有了判定方式。</p>
+<p>v2 上下文包补充以下内容：</p>
+<ul>
+<li><strong>新已知信息</strong>：各团队希望每两周维护一次，而非每周；数据团队和设计团队有特殊的文档格式要求。</li>
+<li><strong>新不确定项</strong>：每两周一次的维护频率是否能在长期内维持内容过时率低于 10%，需要在下一轮验证。</li>
+</ul>
+</section>
+<section id="第五步生成下一轮版本" class="level4" data-number="13.3.3.5">
+<h4 data-number="13.3.3.5" class="anchored" data-anchor-id="第五步生成下一轮版本"><span class="header-section-number">13.3.3.5</span> 第五步：生成下一轮版本</h4>
+<p>合并以上四步的结果，形成 v2 版本。</p>
+</section>
+<section id="v2-版本的变化要点" class="level4" data-number="13.3.3.6">
+<h4 data-number="13.3.3.6" class="anchored" data-anchor-id="v2-版本的变化要点"><span class="header-section-number">13.3.3.6</span> v2 版本的变化要点</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">字段</th>
+<th style="text-align: left;">v1 内容</th>
+<th style="text-align: left;">v2 变化</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">可检查标准 — 格式要求</td>
+<td style="text-align: left;">按模板更新</td>
+<td style="text-align: left;">补充了必填字段和字数要求</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">可检查标准 — 过时判定</td>
+<td style="text-align: left;">无明确定义</td>
+<td style="text-align: left;">补充了 6 个月 / 12 个月的判定规则</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">可检查标准 — 团队覆盖</td>
+<td style="text-align: left;">覆盖所有团队（模糊）</td>
+<td style="text-align: left;">列出了具体的 5 个团队</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">上下文包 — 已知信息</td>
+<td style="text-align: left;">初次调查结果</td>
+<td style="text-align: left;">补充了频率需求和特殊格式需求</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">上下文包 — 不确定项</td>
+<td style="text-align: left;">态度、过时标准</td>
+<td style="text-align: left;">调整为”长期维持效果待验证”</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">任务清单</td>
+<td style="text-align: left;">v1 的 6 个任务</td>
+<td style="text-align: left;">新增”为数据团队和设计团队定制格式模板”任务</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">执行分配</td>
+<td style="text-align: left;">核心团队 3 个</td>
+<td style="text-align: left;">增加数据团队和设计团队联系人</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Workflow</td>
+<td style="text-align: left;">单一线性流程</td>
+<td style="text-align: left;">增加分支：规范制定后需要分团队适配版本</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="v2-版本修正记录" class="level4" data-number="13.3.3.7">
+<h4 data-number="13.3.3.7" class="anchored" data-anchor-id="v2-版本修正记录"><span class="header-section-number">13.3.3.7</span> v2 版本修正记录</h4>
+<pre><code>版本修正记录
+============
+当前版本：v2
+前一个版本：v1
+升级日期：2024-03-22
+
+v1 → v2 修改项：
+1. 可检查标准：补充了格式要求中的必填字段定义和字数标准（原："按模板更新" → 现：标题/维护人/日期/团队/正文≥200字）
+2. 可检查标准：补充了过时判定规则（6个月标记待审核，12个月标记已过时）
+3. 可检查标准：将"覆盖所有团队"改为明确列出5个团队
+4. 上下文包：补充了各团队对维护频率的反馈
+5. 上下文包：补充了数据团队和设计团队的特殊格式需求
+6. 任务清单：新增"为数据团队和设计团队定制格式模板"任务
+7. Workflow：增加了分团队适配分支
+8. 执行分配：增加了数据团队和设计团队的联系人
+
+v1 执行后暴露的问题：
+- 格式要求无法执行（太笼统）
+- 过时判定标准缺失（审核人员无法判断）
+- 团队覆盖不完整（遗漏了2个团队）
+- 维护频率不切实际（每周30分钟 → 每两周一次）
+
+待验证（v3 方向）：
+- 每两周一次维护是否能维持过时率低于10%
+- 定制模板是否能被数据团队和设计团队接受</code></pre>
+</section>
+</section>
+<section id="版本日志的通用结构" class="level3" data-number="13.3.4">
+<h3 data-number="13.3.4" class="anchored" data-anchor-id="版本日志的通用结构"><span class="header-section-number">13.3.4</span> 版本日志的通用结构</h3>
+<p>无论具体任务是什么，版本修正记录（Version Revision Log）都应该包含以下字段：</p>
+<pre><code>版本号：v{数字}
+前一个版本：v{数字-1}
+升级日期：{日期}
+
+修改项列表：
+{逐条列出保留、删除、修改、补充的内容}
+
+本轮暴露的问题（来自评估反馈表）：
+{列出本轮执行中发现的关键失败}
+
+待验证项（下一轮方向）：
+{列出尚未确认、需要下一轮验证的假设}</code></pre>
+<p><strong>版本号规则</strong>：</p>
+<ul>
+<li>初始版本为 v1。</li>
+<li>每次完成”保留 → 删除 → 修改 → 补充”四步操作后，生成 v{n+1}。</li>
+<li>如果只修改了错别字或格式排版，不改版本号。</li>
+<li>如果修改了可检查标准、任务增减或 workflow 结构调整，必须升版本号。</li>
+</ul>
+</section>
+<section id="版本思维的深层含义" class="level3" data-number="13.3.5">
+<h3 data-number="13.3.5" class="anchored" data-anchor-id="版本思维的深层含义"><span class="header-section-number">13.3.5</span> 版本思维的深层含义</h3>
+<p>版本升级操作看起来是技术性的（修改标准、补充上下文），但其背后有一个更重要的心智转换（mental shift）：<strong>从”完成任务”转向”升级系统”</strong>。</p>
+<p>在 v1 版本中，任务编译文档的写作者把重点放在了”完成编译”上——写满 12 个字段、让文档看起来完整。这是初次编译的合理目标。但到了 v2，重点必须转向”系统稳定性”——不再追求完整性，而是追求”下一次执行时不会再犯同样的错误”。</p>
+<p>这就是为什么每一次失败都必须进入版本记录。不是因为它好看，而是因为：</p>
+<ul>
+<li>一个记录了失败原因的标准，比一个从未失败过的标准更可靠。</li>
+<li>一个标注了”此处上次执行时发现了歧义”的上下文包，比一个光滑的上下文包更有价值。</li>
+<li>一条说明了”上次分配后发现模型无法处理这个模糊判断”的执行分配，比一条看起来合理的分配更接近真实。</li>
+</ul>
+<p><strong>版本记录不是问题清单，而是修正的累积</strong>。</p>
+</section>
+<section id="常见失败与修正" class="level3" data-number="13.3.6">
+<h3 data-number="13.3.6" class="anchored" data-anchor-id="常见失败与修正"><span class="header-section-number">13.3.6</span> 常见失败与修正</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">失败模式</th>
+<th style="text-align: left;">表现</th>
+<th style="text-align: left;">修正</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">只加不减</td>
+<td style="text-align: left;">v2 比 v1 多了很多内容，但没有删除任何东西</td>
+<td style="text-align: left;">检查评估反馈表中的失败项，至少删除或替换每个失败项对应的原内容</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">不记录版本日志</td>
+<td style="text-align: left;">改完了文档但没写版本记录</td>
+<td style="text-align: left;">没有版本日志就等于没有版本管理——下次改了什么无人知晓</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">重写代替升级</td>
+<td style="text-align: left;">看到 v1 问题很多，直接新建文档从头写</td>
+<td style="text-align: left;">对照”保留 → 删除 → 修改 → 补充”四步操作，强制自己只在原有基础上修改</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">版本号跳级</td>
+<td style="text-align: left;">从 v1 直接跳到 v3</td>
+<td style="text-align: left;">每次完成一轮修正只升一个版本号</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">修正不反映失败原因</td>
+<td style="text-align: left;">改了内容但和评估反馈表里的失败原因没有对应关系</td>
+<td style="text-align: left;">每条修改必须注明对应的失败原因</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="例子与实践" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="例子与实践"><span class="header-section-number">13.4</span> 例子与实践</h2>
+<section id="完整示例从-v1-到-v2" class="level3" data-number="13.4.1">
+<h3 data-number="13.4.1" class="anchored" data-anchor-id="完整示例从-v1-到-v2"><span class="header-section-number">13.4.1</span> 完整示例：从 v1 到 v2</h3>
+<p>以下是一个完整的版本升级过程，你可以把它当作操作模板。</p>
+<p><strong>原始目标</strong>：为前端团队建立组件库的使用规范。</p>
+<p><strong>v1 完成内容</strong>（缩写）： - 具体情境、真实意图、核心问题、目标产物（一份组件使用规范文档 + 组件审查清单）。 - 可检查标准包含：组件分类清晰、使用示例完整、审查流程可操作。 - 上下文包包含：现有组件列表、设计稿源文件、团队人员名单。 - 任务清单：组件分类 → 写规范 → 写示例 → 定审查流程 → 收集反馈 → 发布。 - Workflow 和执行分配表均按标准格式完成。</p>
+<p><strong>v1 执行后暴露的问题</strong>：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">检查项</th>
+<th style="text-align: left;">结果</th>
+<th style="text-align: left;">失败原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">组件分类清晰</td>
+<td style="text-align: left;">未通过</td>
+<td style="text-align: left;">分类只有技术维度（按框架特性分），但开发者找组件时是根据业务场景找的。</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">使用示例完整</td>
+<td style="text-align: left;">未通过</td>
+<td style="text-align: left;">示例只覆盖了基础用法，没有覆盖边界情况（加载态、空态、错误态）。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">审查流程可操作</td>
+<td style="text-align: left;">通过</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>五步操作</strong>：</p>
+<ol type="1">
+<li><strong>保留</strong>：审查流程可操作 → 保留不动。</li>
+<li><strong>删除</strong>：原有的技术维度分类 → 删除。</li>
+<li><strong>修改</strong>：可检查标准中的”组件分类清晰”改为”按业务场景分类，每个组件标注所属业务场景”。可检查标准中的”使用示例完整”改为”每个组件必须包含基础用法、加载态、空态、错误态四种状态的示例”。</li>
+<li><strong>补充</strong>：上下文包中补充”各业务场景的页面线框图”（为了辅助分类）；补充”组件在业务场景中出现频率的统计数据”（为了确定优先写哪些组件）。</li>
+<li><strong>生成 v2</strong>：更新版本记录。</li>
+</ol>
+<p><strong>v2 版本修正记录</strong>：</p>
+<pre><code>版本修正记录
+============
+当前版本：v2
+前一个版本：v1
+升级日期：2024-05-10
+
+v1 → v2 修改项：
+1. 可检查标准"组件分类清晰"：从"按技术维度分类"改为"按业务场景分类，每个组件标注所属业务场景"
+2. 可检查标准"使用示例完整"：补充了加载态、空态、错误态的示例要求
+3. 上下文包：补充了各业务场景线框图和组件使用频率统计数据
+4. 任务清单：新增"按使用频率排序组件并优先编写高频组件"任务
+
+v1 执行后暴露的问题：
+- 组件分类无法满足开发者的查找习惯（按技术分 vs 按场景找）
+- 示例不完整导致开发者遇到边界情况时无处参考
+
+待验证（v3 方向）：
+- 按业务场景分类是否能提升开发者的查找效率（需要开发团队反馈）
+- 边界示例的完整度是否能满足日常开发需求</code></pre>
+</section>
+<section id="练习升级一份任务编译到-v2" class="level3" data-number="13.4.2">
+<h3 data-number="13.4.2" class="anchored" data-anchor-id="练习升级一份任务编译到-v2"><span class="header-section-number">13.4.2</span> 练习：升级一份任务编译到 v2</h3>
+<p>以下是某次任务编译的 v1 文档和评估反馈表。请按照五步操作，生成 v2 版本和版本修正记录。</p>
+<p><strong>原始目标</strong>：建立团队的 Code Review 规范。</p>
+<p><strong>v1 可检查标准</strong>：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">检查项</th>
+<th style="text-align: left;">合格标准</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">规范文档完整</td>
+<td style="text-align: left;">包含 Review 流程、Review 标准、Review 频率</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Review 标准明确</td>
+<td style="text-align: left;">罗列了代码质量、性能、安全等方面的检查项</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">执行路径清晰</td>
+<td style="text-align: left;">所有人知道什么时候提 PR、什么时候 Review</td>
+</tr>
+</tbody>
+</table>
+<p><strong>v1 评估反馈表</strong>：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">检查项</th>
+<th style="text-align: left;">结果</th>
+<th style="text-align: left;">失败原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">规范文档完整</td>
+<td style="text-align: left;">通过</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Review 标准明确</td>
+<td style="text-align: left;">未通过</td>
+<td style="text-align: left;">标准虽然罗列了检查项，但没有严重度分级——所有问题被一视同仁，导致 Review 时 Reviewer 不知道哪些问题是”必须改”，哪些是”建议改”。</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">执行路径清晰</td>
+<td style="text-align: left;">未通过</td>
+<td style="text-align: left;">规范只写了”什么时候做 Review”，没有写谁有最终决定权——当 Author 和 Reviewer 意见不一致时，流程停在原地。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>提示</strong>：按照”保留 → 删除 → 修改 → 补充”四步操作。</p>
+<ul>
+<li>保留：通过的部分。</li>
+<li>删除/修改：为 Review 标准增加严重度分级。</li>
+<li>补充：补充冲突升级机制（当 Author 和 Reviewer 意见不一致时的处理方式）。</li>
+</ul>
+<p>完成后的版本修正记录应该包含：版本号、前一个版本、修改项列表、本轮暴露的问题、待验证项。</p>
+</section>
+</section>
+<section id="小结" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="小结"><span class="header-section-number">13.5</span> 小结</h2>
+<p>本章完成了任务编译链路的最后一个转换：<strong>一次编译 → 下一轮版本</strong>。</p>
+<p>前 11 章带你走完了从模糊目标到任务编译文档的完整链路。但链路走到第 12 章并不是终点——第 12 章告诉你，这条链路本身需要循环。</p>
+<p>一次编译创建 v1，评估反馈（第 11 章）发现 v1 的问题，五步升级操作（本章）生成 v2。v2 投入执行后，评估反馈发现 v2 的问题，五步升级操作生成 v3。任务稳定性随着版本号的增加而增加。</p>
+<p>每一次升级的输入都是上一轮的文档 + 执行反馈。每一次升级的输出都是一份更稳定、更精确、更可执行的任务系统。不需要重来，不需要猜测——只需要在现有版本上做五个操作：保留有效部分、删除无效部分、修改不清楚的标准、补充缺失的上下文、生成下一轮版本。</p>
+<p>这是任务编译能力的最终形态：<strong>不是一次编译定胜负，而是每次编译都让下一次编译更轻松</strong>。</p>
+<p>下一章是全书总结。我们会把 12 章的内容汇聚成一张完整的能力地图——你从模糊目标出发，走过了 12 个编译关口，现在可以独立编译任何模糊目标了。</p>
+</section>
+<section id="从业者输出" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="从业者输出"><span class="header-section-number">13.6</span> 从业者输出</h2>
+<p>完成本章后，你可以在以下场景中使用版本升级能力：</p>
+<ul>
+<li><strong>执行一次迭代后</strong>：拿出评估反馈表，执行五步操作，把 vN 升级为 vN+1。</li>
+<li><strong>接手他人编译的任务文档时</strong>：先检查版本修正记录，了解当前版本经历了哪些修正、暴露了什么问题、还有哪些待验证项。</li>
+<li><strong>管理多个任务系统时</strong>：为每个任务系统维护一份版本日志，追踪每轮修正的累积效果。</li>
+<li><strong>评审团队的任务编译质量时</strong>：检查版本日志中修改项是否对应评估反馈表的失败原因——如果不对应，说明修正方向可能偏了。</li>
+</ul>
+<p><strong>你的从业者输出产物是：任务编译版本记录（Task Compilation Version Log）</strong>——一份记录了版本号、修改项、暴露问题、待验证项的结构化迭代记录。它会伴随你的每一次执行，让你的任务系统从 v1 走向 v10、v100，而不是每次从零开始。</p>
+<section id="任务编译版本记录模板" class="level3" data-number="13.6.1">
+<h3 data-number="13.6.1" class="anchored" data-anchor-id="任务编译版本记录模板"><span class="header-section-number">13.6.1</span> 任务编译版本记录模板</h3>
+<pre><code>版本修正记录
+============
+当前版本：v{版本号}
+前一个版本：v{前一个版本号}
+升级日期：{日期}
+
+v{前一个版本号} → v{当前版本号} 修改项：
+1. {修改内容及原因}
+2. {修改内容及原因}
+...
+
+v{前一个版本号} 执行后暴露的问题：
+- {问题描述}
+- {问题描述}
+
+待验证（v{当前版本号+1} 方向）：
+- {待验证假设}
+- {待验证假设}</code></pre>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-11-evaluation-feedback.html" class="pagination-link" aria-label="把输出结果放入评估反馈（From Output to Evaluation Feedback）">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">把输出结果放入评估反馈（From Output to Evaluation Feedback）</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./summary.html" class="pagination-link" aria-label="总结：从模糊目标到可执行系统">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">总结：从模糊目标到可执行系统</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

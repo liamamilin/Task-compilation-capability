@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; 把任务分配给模型、工具和人（Allocating Tasks to Models, Tools, and Humans） – 任务编译能力</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-11-evaluation-feedback.html" rel="next">
+<link href="./chapter-09-workflow.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-f418161beb48e0141c760e455f12af2c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-95edd58b3b27b9774827898c46d4f452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-8fd8d5ae0c9443bae954c065c7c237ad.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-95edd58b3b27b9774827898c46d4f452.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-06-checkable-criteria.html">第二部分：从目标产物到可执行任务系统</a></li><li class="breadcrumb-item"><a href="./chapter-10-execution-allocation.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">把任务分配给模型、工具和人（Allocating Tasks to Models, Tools, and Humans）</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">任务编译能力</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">导论：任务编译能力是什么（What Is Task Compilation Capability）</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01-task-compilation-document.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">把模糊目标变成任务编译文档（From Ambiguous Goal to Task Compilation Document）</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">第一部分：从模糊目标到清晰产物</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02-contextualize-ambiguous-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">把模糊目标放回具体情境（Contextualizing Ambiguous Goals）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03-real-intent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">把表层表达改写成真实意图（From Surface Expression to Real Intent）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04-core-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">把混乱现象收束成核心问题（Converging Chaos into Core Problem）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05-target-artifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">把真实意图定义成目标产物（From Real Intent to Target Artifact）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">第二部分：从目标产物到可执行任务系统</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06-checkable-criteria.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">把抽象目标改写成可检查标准（From Abstract Goal to Checkable Criteria）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07-context-package.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">把材料整理成上下文包（From Material Pile to Context Package）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08-task-cards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">把目标产物拆成任务（From Target Artifact to Task Cards）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09-workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">把任务清单编排成 Workflow（From Task List to Workflow）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10-execution-allocation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">把任务分配给模型、工具和人（Allocating Tasks to Models, Tools, and Humans）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">第三部分：从执行结果到持续修正</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11-evaluation-feedback.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">把输出结果放入评估反馈（From Output to Evaluation Feedback）</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12-versioned-iteration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">把一次编译沉淀为下一轮版本（From One Compilation to Next Version）</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">总结：从模糊目标到可执行系统</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#本章问题" id="toc-本章问题" class="nav-link active" data-scroll-target="#本章问题"><span class="header-section-number">11.1</span> 本章问题</a></li>
+  <li><a href="#背景为什么这章重要" id="toc-背景为什么这章重要" class="nav-link" data-scroll-target="#背景为什么这章重要"><span class="header-section-number">11.2</span> 背景：为什么这章重要</a></li>
+  <li><a href="#核心内容" id="toc-核心内容" class="nav-link" data-scroll-target="#核心内容"><span class="header-section-number">11.3</span> 核心内容</a>
+  <ul class="collapse">
+  <li><a href="#动作一判断任务是否模糊judge-ambiguity" id="toc-动作一判断任务是否模糊judge-ambiguity" class="nav-link" data-scroll-target="#动作一判断任务是否模糊judge-ambiguity"><span class="header-section-number">11.3.1</span> 动作一：判断任务是否模糊（Judge Ambiguity）</a></li>
+  <li><a href="#动作二判断任务是否需要确定性操作judge-determinism" id="toc-动作二判断任务是否需要确定性操作judge-determinism" class="nav-link" data-scroll-target="#动作二判断任务是否需要确定性操作judge-determinism"><span class="header-section-number">11.3.2</span> 动作二：判断任务是否需要确定性操作（Judge Determinism）</a></li>
+  <li><a href="#动作三判断任务是否有风险judge-risk" id="toc-动作三判断任务是否有风险judge-risk" class="nav-link" data-scroll-target="#动作三判断任务是否有风险judge-risk"><span class="header-section-number">11.3.3</span> 动作三：判断任务是否有风险（Judge Risk）</a></li>
+  <li><a href="#动作四把任务分配给人模型或工具assign-executor" id="toc-动作四把任务分配给人模型或工具assign-executor" class="nav-link" data-scroll-target="#动作四把任务分配给人模型或工具assign-executor"><span class="header-section-number">11.3.4</span> 动作四：把任务分配给人、模型或工具（Assign Executor）</a></li>
+  <li><a href="#形成执行分配表execution-allocation-table" id="toc-形成执行分配表execution-allocation-table" class="nav-link" data-scroll-target="#形成执行分配表execution-allocation-table"><span class="header-section-number">11.3.5</span> 形成执行分配表（Execution Allocation Table）</a></li>
+  <li><a href="#分配规则详解" id="toc-分配规则详解" class="nav-link" data-scroll-target="#分配规则详解"><span class="header-section-number">11.3.6</span> 分配规则详解</a></li>
+  <li><a href="#执行分配的正确性检查" id="toc-执行分配的正确性检查" class="nav-link" data-scroll-target="#执行分配的正确性检查"><span class="header-section-number">11.3.7</span> 执行分配的正确性检查</a></li>
+  <li><a href="#常见失败与修正" id="toc-常见失败与修正" class="nav-link" data-scroll-target="#常见失败与修正"><span class="header-section-number">11.3.8</span> 常见失败与修正</a></li>
+  </ul></li>
+  <li><a href="#例子与实践" id="toc-例子与实践" class="nav-link" data-scroll-target="#例子与实践"><span class="header-section-number">11.4</span> 例子与实践</a>
+  <ul class="collapse">
+  <li><a href="#完整例子把任务编译的-workflow-分配执行者" id="toc-完整例子把任务编译的-workflow-分配执行者" class="nav-link" data-scroll-target="#完整例子把任务编译的-workflow-分配执行者"><span class="header-section-number">11.4.1</span> 完整例子：把任务编译的 workflow 分配执行者</a></li>
+  <li><a href="#练习为一条外部-workflow-分配执行者" id="toc-练习为一条外部-workflow-分配执行者" class="nav-link" data-scroll-target="#练习为一条外部-workflow-分配执行者"><span class="header-section-number">11.4.2</span> 练习：为一条外部 workflow 分配执行者</a></li>
+  </ul></li>
+  <li><a href="#小结" id="toc-小结" class="nav-link" data-scroll-target="#小结"><span class="header-section-number">11.5</span> 小结</a></li>
+  <li><a href="#从业者输出" id="toc-从业者输出" class="nav-link" data-scroll-target="#从业者输出"><span class="header-section-number">11.6</span> 从业者输出</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-06-checkable-criteria.html">第二部分：从目标产物到可执行任务系统</a></li><li class="breadcrumb-item"><a href="./chapter-10-execution-allocation.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">把任务分配给模型、工具和人（Allocating Tasks to Models, Tools, and Humans）</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">把任务分配给模型、工具和人（Allocating Tasks to Models, Tools, and Humans）</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="本章问题" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="本章问题"><span class="header-section-number">11.1</span> 本章问题</h2>
+<p>Workflow 已经画好了，任务卡已经写好了——现在谁来做？</p>
+<p>你不能把所有任务都丢给同一个人，也不能把所有任务都塞给同一个模型。人擅长的不是重复性整理，模型擅长的不是高风险判断，工具擅长的不是模糊推理。把任务交给错误的执行者，结果就是：人做了本该自动化的事，模型做了本该由人判断的决策，工具执行了模糊指令后输出垃圾。</p>
+<p>怎么把 workflow 中的每一个任务，按任务本身的性质，分配给最合适的执行者——人（human）、模型（model）或工具（tool）？</p>
+</section>
+<section id="背景为什么这章重要" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="背景为什么这章重要"><span class="header-section-number">11.2</span> 背景：为什么这章重要</h2>
+<p>任务编译链路运行到这一步，你已经有了完整的 workflow（第 9 章）。Workflow 是一张执行蓝图，但它没有标注”谁来执行”。没有执行分配，蓝图就只是蓝图。</p>
+<p>执行分配（execution allocation）是任务编译链路中从”计划”到”行动”的最后一个转换节点。分配对了，执行才有可能顺利；分配错了，再好的 workflow 也跑不起来。分配错误有三种常见结果：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 27%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>分配错误</th>
+<th>表现</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>把模糊判断给了工具</td>
+<td>工具无法处理歧义，直接出错或输出随机内容</td>
+<td>浪费时间，更糟的是拿到错误结果而不自知</td>
+</tr>
+<tr class="even">
+<td>把批量整理给了人</td>
+<td>人在重复劳动中消耗精力</td>
+<td>人丧失了真正需要判断力的时间</td>
+</tr>
+<tr class="odd">
+<td>把高风险决策给了模型</td>
+<td>模型缺少真实世界后果意识，做出表面合理但实际危险的判断</td>
+<td>可能造成实际损失</td>
+</tr>
+</tbody>
+</table>
+<p>执行分配的依据不是执行者的名气或成本，而是任务本身的三个性质：<strong>模糊度（ambiguity）</strong>、<strong>风险度（risk level）</strong> 和 <strong>确定性（determinism）</strong>。任务越模糊，越需要判断能力；任务越清晰，越适合模型或工具执行；任务风险越高，越需要人介入。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>输入</strong></td>
+<td>一个可执行的 Workflow（含任务卡或任务清单）</td>
+</tr>
+<tr class="even">
+<td><strong>输出</strong></td>
+<td>一张执行分配表（Execution Allocation Table），每个任务标注执行者类型和分配理由</td>
+</tr>
+<tr class="odd">
+<td><strong>核心能力</strong></td>
+<td>根据任务性质判断执行者类型，而非根据执行者名气分配任务</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="核心内容" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="核心内容"><span class="header-section-number">11.3</span> 核心内容</h2>
+<p>从 workflow 到执行分配表只需要四个动作。每个动作对应一次判断。四个判断做完，每个任务就有了执行者。</p>
+<section id="动作一判断任务是否模糊judge-ambiguity" class="level3" data-number="11.3.1">
+<h3 data-number="11.3.1" class="anchored" data-anchor-id="动作一判断任务是否模糊judge-ambiguity"><span class="header-section-number">11.3.1</span> 动作一：判断任务是否模糊（Judge Ambiguity）</h3>
+<p>任务模糊（ambiguous）的意思是：执行者在开始之前，不能确定任务的具体含义、边界和合格标准。模糊的任务需要判断力（judgment），而判断力是人或强模型的核心能力。</p>
+<p><strong>判断规则：</strong> 这个任务是否可以用一条精确指令描述？如果执行者不需要额外推理就能开始做，它就是清晰的（clear）。否则，它就是模糊的。</p>
+<p>判断时问三个问题：</p>
+<ol type="1">
+<li><strong>任务边界是否明确？</strong> 执行者知道从哪里开始、在哪里停下吗？</li>
+<li><strong>任务标准是否明确？</strong> 执行者知道做到什么程度算合格吗？</li>
+<li><strong>任务路径是否明确？</strong> 执行者知道用什么方法去做吗？</li>
+</ol>
+<p>三个回答的分布决定模糊度：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 51%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>模糊度</th>
+<th>三个问题的回答</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>清晰（Clear）</td>
+<td>三个”是”</td>
+<td>“把 /docs/ 目录下的所有 .md 文件重命名为 .qmd”</td>
+</tr>
+<tr class="even">
+<td>部分模糊（Partial）</td>
+<td>一个或两个”是”</td>
+<td>“写一份项目启动报告，使用公司模板” 边界清晰，路径部分明确</td>
+</tr>
+<tr class="odd">
+<td>高度模糊（High Ambiguity）</td>
+<td>三个”否”或几乎”否”</td>
+<td>“优化团队协作流程” 边界、标准、路径全不明确</td>
+</tr>
+</tbody>
+</table>
+<p><strong>判断结果只决定执行者类型，不决定任务质量。</strong> 模糊任务不需要被批评——很多高价值任务（如”定义核心问题”）天生就是模糊的。模糊的任务交给能处理模糊的执行者，清晰的任务交给能高效执行的执行者。</p>
+</section>
+<section id="动作二判断任务是否需要确定性操作judge-determinism" class="level3" data-number="11.3.2">
+<h3 data-number="11.3.2" class="anchored" data-anchor-id="动作二判断任务是否需要确定性操作judge-determinism"><span class="header-section-number">11.3.2</span> 动作二：判断任务是否需要确定性操作（Judge Determinism）</h3>
+<p>确定性操作（deterministic operation）是指：输入确定、规则确定、输出确定。执行者不需要做任何判断，只需要按规则转换。</p>
+<p><strong>判断规则：</strong> 这个任务是否存在一条精确规则，只要输入符合规则，输出就一定正确？</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>特征</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>确定性（Deterministic）</td>
+<td>输入固定，规则固定，输出固定</td>
+<td>“把 CSV 文件转成 JSON”，“运行 linter 检查代码风格”</td>
+</tr>
+<tr class="even">
+<td>半确定性（Semi-deterministic）</td>
+<td>输入有变化空间，规则有选择余地</td>
+<td>“按模板生成周报”，“把备注翻译成英文”</td>
+</tr>
+<tr class="odd">
+<td>非确定性（Non-deterministic）</td>
+<td>输入模糊，规则不确定，输出需要判断</td>
+<td>“分析用户反馈趋势”，“判断是否要更改设计”</td>
+</tr>
+</tbody>
+</table>
+<p>确定性操作可以交给工具（tool）。半确定性操作适合模型（model）。非确定性操作需要人（human）或强模型（powerful model）。</p>
+</section>
+<section id="动作三判断任务是否有风险judge-risk" class="level3" data-number="11.3.3">
+<h3 data-number="11.3.3" class="anchored" data-anchor-id="动作三判断任务是否有风险judge-risk"><span class="header-section-number">11.3.3</span> 动作三：判断任务是否有风险（Judge Risk）</h3>
+<p>风险（risk）是指：任务执行出错可能造成的负面后果。判断风险的目的是决定是否需要人的干预。高风险的判断永远要给人，哪怕人的速度慢、成本高。</p>
+<p><strong>判断规则：</strong> 如果这个任务执行错误，最坏后果是什么？</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 27%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>风险等级</th>
+<th>特征</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>低风险（Low Risk）</td>
+<td>错误可快速修正，不会产生实质后果</td>
+<td>“整理会议笔记”，“生成代码注释”</td>
+</tr>
+<tr class="even">
+<td>中风险（Medium Risk）</td>
+<td>错误会造成少量损失或需要较多时间修正</td>
+<td>“写一段生产代码”，“生成客户邮件初稿”</td>
+</tr>
+<tr class="odd">
+<td>高风险（High Risk）</td>
+<td>错误会造成重大损失，或错误发现时已经无法挽回</td>
+<td>“判断是否终止项目”，“决定是否发布版本”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>风险判断必须基于后果，而不是基于概率。</strong> 即使错误的概率很低，只要后果严重，就是高风险。任务编译的目标不是零风险，而是在高风险环节保证有人介入。</p>
+</section>
+<section id="动作四把任务分配给人模型或工具assign-executor" class="level3" data-number="11.3.4">
+<h3 data-number="11.3.4" class="anchored" data-anchor-id="动作四把任务分配给人模型或工具assign-executor"><span class="header-section-number">11.3.4</span> 动作四：把任务分配给人、模型或工具（Assign Executor）</h3>
+<p>三个判断做完后，用下面的分配规则表把任务分配给执行者：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 41%">
+<col style="width: 33%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>任务性质</th>
+<th>执行者</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>高度模糊 + 需要判断</td>
+<td>人（Human）或强模型（Powerful Model）</td>
+<td>模糊任务需要真实世界语境理解和判断力，人和强模型是当前唯一的选择</td>
+</tr>
+<tr class="even">
+<td>高度模糊 + 高风险</td>
+<td>人（Human）</td>
+<td>高风险意味着不能交给任何模型，只有人能承担后果责任</td>
+</tr>
+<tr class="odd">
+<td>清晰 + 生成（可生成内容）</td>
+<td>模型（Model）</td>
+<td>清晰任务模型可以高效完成，且输出可检查</td>
+</tr>
+<tr class="even">
+<td>清晰 + 批量处理</td>
+<td>快速模型（Fast Model）或脚本（Script）</td>
+<td>批量任务追求速度和成本，不需要强推理能力</td>
+</tr>
+<tr class="odd">
+<td>确定性 + 可自动化</td>
+<td>工具（Tool）</td>
+<td>规则固定的操作完全不需要人介入</td>
+</tr>
+<tr class="even">
+<td>半确定性 + 中低风险</td>
+<td>模型 + 人审核（Model + Human Review）</td>
+<td>模型出初稿，人做检查和修正</td>
+</tr>
+<tr class="odd">
+<td>高风险 + 任何模糊度</td>
+<td>人（Human）</td>
+<td>风险优先于所有其他因素</td>
+</tr>
+<tr class="even">
+<td>最终验收</td>
+<td>人 + 可检查标准表（Human + Criteria Table）</td>
+<td>验收需要人的判断，但必须对照标准表，不能凭感觉</td>
+</tr>
+</tbody>
+</table>
+<p>分配规则的核心逻辑可以浓缩为一句话：<strong>判断归人、生成归模型、操作归工具、验收归人 + 标准。</strong></p>
+</section>
+<section id="形成执行分配表execution-allocation-table" class="level3" data-number="11.3.5">
+<h3 data-number="11.3.5" class="anchored" data-anchor-id="形成执行分配表execution-allocation-table"><span class="header-section-number">11.3.5</span> 形成执行分配表（Execution Allocation Table）</h3>
+<p>四个动作完成后，为 workflow 中的每个任务生成一条分配记录，合并成一张执行分配表：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> # <span class="pp">|</span> 任务 <span class="pp">|</span> 模糊度 <span class="pp">|</span> 确定性 <span class="pp">|</span> 风险 <span class="pp">|</span> 执行者 <span class="pp">|</span> 理由 <span class="pp">|</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---|---|---|</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 1 <span class="pp">|</span> ______ <span class="pp">|</span> 清晰 / 模糊 <span class="pp">|</span> 确定 / 不确定 <span class="pp">|</span> 低 / 中 / 高 <span class="pp">|</span> 人 / 模型 / 工具 <span class="pp">|</span> 简要说明 <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>执行分配表包含五个字段：</p>
+<ol type="1">
+<li><strong>任务（Task）</strong>：任务名称，来自任务清单。</li>
+<li><strong>模糊度（Ambiguity）</strong>：清晰 / 部分模糊 / 高度模糊——来自动作一。</li>
+<li><strong>确定性（Determinism）</strong>：确定 / 半确定 / 不确定——来自动作二。</li>
+<li><strong>风险（Risk）</strong>：低 / 中 / 高——来自动作三。</li>
+<li><strong>执行者（Executor）</strong>：人 / 模型 / 工具 / 模型+人 / 人+工具——来自动作四。</li>
+<li><strong>理由（Rationale）</strong>：一句话说明为什么这么分配。</li>
+</ol>
+<p>分配表是 workflow 的最后一层加工。拿到这张表，执行者就可以各司其职：人做判断，模型做生成，工具做操作，验收环节人对照标准做检查。</p>
+</section>
+<section id="分配规则详解" class="level3" data-number="11.3.6">
+<h3 data-number="11.3.6" class="anchored" data-anchor-id="分配规则详解"><span class="header-section-number">11.3.6</span> 分配规则详解</h3>
+<section id="模糊判断交给人或强模型" class="level4" data-number="11.3.6.1">
+<h4 data-number="11.3.6.1" class="anchored" data-anchor-id="模糊判断交给人或强模型"><span class="header-section-number">11.3.6.1</span> 模糊判断交给人或强模型</h4>
+<p>模糊的任务没有标准答案。比如”判断这个需求到底想解决什么问题”——这个问题在同一家公司里，不同人可能有不同理解。没有模型训练集能覆盖这种语境依赖的判断。人和强模型（如 GPT-4 级别以上的模型）是目前唯一能处理高度模糊任务的执行者。</p>
+<p>人和强模型之间的取舍取决于成本和可用性： - 有经验的人：判断质量高，但速度慢、成本高、不能 24 小时工作。 - 强模型：可 7×24 调用，速度快，成本低，但判断质量不稳定（尤其是在特定行业语境下）。 - 取舍规则：<strong>高风险选人，低风险选强模型，不确定时选人。</strong></p>
+</section>
+<section id="清晰生成交给模型" class="level4" data-number="11.3.6.2">
+<h4 data-number="11.3.6.2" class="anchored" data-anchor-id="清晰生成交给模型"><span class="header-section-number">11.3.6.2</span> 清晰生成交给模型</h4>
+<p>当任务边界清晰、标准明确、路径已知时，模型是最优选择。模型的优势不是判断力，而是生成速度和覆盖面。</p>
+<p>清晰任务的示例： - “写一份 500 字的项目简介，基于以下 3 条要点……” - “把这段中文翻译成英文技术文档” - “根据今天的日志生成异常汇总表”</p>
+<p>这些任务不需要判断，只需要按已知规则生成。人的参与反而降低效率。</p>
+</section>
+<section id="批量整理交给快速模型" class="level4" data-number="11.3.6.3">
+<h4 data-number="11.3.6.3" class="anchored" data-anchor-id="批量整理交给快速模型"><span class="header-section-number">11.3.6.3</span> 批量整理交给快速模型</h4>
+<p>批量任务（batch processing）的特点是：任务量大、单个任务复杂度低、总处理时间取决于速度。快速模型或轻量级脚本比人的效率高几个数量级。</p>
+<p>示例：把 200 条用户反馈按主题分类。用快速模型（如 Claude Haiku、GPT-4o-mini）或关键字脚本可以批量处理，人只需要检查分类质量。</p>
+<p>取舍规则：<strong>如果整理规则已知 → 工具。如果整理规则需要轻微判断 → 快速模型。如果整理需要深度语境理解 → 强模型或人。</strong></p>
+</section>
+<section id="确定性动作交给工具" class="level4" data-number="11.3.6.4">
+<h4 data-number="11.3.6.4" class="anchored" data-anchor-id="确定性动作交给工具"><span class="header-section-number">11.3.6.4</span> 确定性动作交给工具</h4>
+<p>工具（tool）在这里的定义是：一个输入→输出的固定转换器。比如 bash 脚本、API 调用、CI/CD 管道、代码 linter、格式转换器。</p>
+<p>示例： - “把 Markdown 转成 HTML” → <code>pandoc</code>。 - “检查代码格式” → <code>eslint</code>、<code>prettier</code>。 - “批量重命名文件” → bash <code>rename</code>。 - “部署到服务器” → CI/CD pipeline。</p>
+<p>工具的优势：零出错（工具按代码执行）、零疲劳、零延迟（毫秒到秒级）。缺点：只能在规则内工作，超出规则就出错。</p>
+<p>工具和模型的分界线：<strong>工具执行确定性规则，模型执行概率性生成。</strong> 如果任务输出可以提前完全确定（输入 A → 输出 B，没有第二种可能），用工具。如果输出不能完全确定（输入 A → 输出 B 或 C 或 D，需要根据上下文选择），用模型。</p>
+</section>
+<section id="高风险判断交给人" class="level4" data-number="11.3.6.5">
+<h4 data-number="11.3.6.5" class="anchored" data-anchor-id="高风险判断交给人"><span class="header-section-number">11.3.6.5</span> 高风险判断交给人</h4>
+<p>风险判断是分配规则中第一条不可违背的原则。即使一个任务高度清晰、完全确定，只要它高风险，就一定要人参与——至少是人在回路中（human-in-the-loop）。</p>
+<p>示例： - “决定是否向客户发送这份合同”——虽然生成合同是确定性任务，但发送决策高风险。 - “判断这个 bug 是 P0 还是 P1”——虽然分类规则清晰，但误判 P0 为 P1 的后果严重。 - “确认系统更新是否可以上线”——风险等级取决于系统的影响面。</p>
+<p>人的价值不在于速度，而在于承担后果的能力。模型无法承担后果——它没有法律主体地位、没有行业责任、没有对组织的忠诚义务。高风险任务必须由能承担后果的人来做最终决策。</p>
+</section>
+<section id="最终验收交给人和标准表" class="level4" data-number="11.3.6.6">
+<h4 data-number="11.3.6.6" class="anchored" data-anchor-id="最终验收交给人和标准表"><span class="header-section-number">11.3.6.6</span> 最终验收交给人和标准表</h4>
+<p>验收（verification）是人参与的最后一道关口。很多团队把验收也交给模型——让模型判断模型输出的质量。这是错误分配。验收需要两个东西：</p>
+<ol type="1">
+<li><strong>可检查标准表（Criteria Table）</strong>：来自第 6 章。标准提供了判断的依据，防止人凭感觉验收。</li>
+<li><strong>人的判断（Human Judgment）</strong>：来自执行者。人负责对照标准逐条检查，对于标准没有覆盖的边缘情况做出判断。</li>
+</ol>
+<p>人和标准的关系：标准是标尺，人是使用标尺的人。没有标准，人的验收是感觉驱动；没有人，标准的验收是机械的，无法处理异常。</p>
+</section>
+</section>
+<section id="执行分配的正确性检查" class="level3" data-number="11.3.7">
+<h3 data-number="11.3.7" class="anchored" data-anchor-id="执行分配的正确性检查"><span class="header-section-number">11.3.7</span> 执行分配的正确性检查</h3>
+<p>完成执行分配表后，用四个问题检查：</p>
+<ol type="1">
+<li><strong>模糊度与执行者的匹配</strong>：每个模糊任务是否分配给了人或强模型？有没有把模糊任务分配给工具？</li>
+<li><strong>风险与执行者的匹配</strong>：每个高风险任务是否有人介入？有没有把高风险决策完全交给模型或工具？</li>
+<li><strong>确定性与执行者的匹配</strong>：每个确定性任务是否分配给了工具？有没有让人做工具应该做的事？</li>
+<li><strong>验收环节</strong>：是否每个任务都有验收条件？验收是否由人 + 可检查标准完成？</li>
+</ol>
+</section>
+<section id="常见失败与修正" class="level3" data-number="11.3.8">
+<h3 data-number="11.3.8" class="anchored" data-anchor-id="常见失败与修正"><span class="header-section-number">11.3.8</span> 常见失败与修正</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 23%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>失败模式</th>
+<th>表现</th>
+<th>修正动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>把模糊任务分配给了工具</td>
+<td>工具输出随机内容或直接报错</td>
+<td>重新判断任务模糊度，改为分配给人或强模型</td>
+</tr>
+<tr class="even">
+<td>把高风险任务交给了模型</td>
+<td>模型做出表面合理但实际危险的决策</td>
+<td>重新判断任务风险等级，高风险任务必须有人介入</td>
+</tr>
+<tr class="odd">
+<td>让人做确定性操作</td>
+<td>人花大量时间做工具能秒级完成的事情</td>
+<td>识别确定性操作，用工具或脚本替代人</td>
+</tr>
+<tr class="even">
+<td>把批量整理交给了强模型</td>
+<td>成本高、速度慢，强模型被浪费在简单任务上</td>
+<td>改用快速模型或脚本处理批量任务</td>
+</tr>
+<tr class="odd">
+<td>验收交给模型而不是人</td>
+<td>模型自我评估，发现不了自己的错误</td>
+<td>验收必须由人 + 可检查标准完成</td>
+</tr>
+<tr class="even">
+<td>分配理由不充分</td>
+<td>分配表上只写了”人”或”模型”，没有理由</td>
+<td>每个分配都写一条理由，说明依据模糊度/风险/确定性中的哪一个维度</td>
+</tr>
+<tr class="odd">
+<td>同一任务分配多个执行者但无分界</td>
+<td>“模型写完人再检查”没有说清楚谁对什么负责</td>
+<td>明确分工边界：模型负责初稿，人负责修改和确认，各有一个输出来检查</td>
+</tr>
+<tr class="even">
+<td>没有分配最终验收</td>
+<td>任务全部执行完毕，但没有人检查结果是否符合标准</td>
+<td>在 workflow 中为每个阶段或最终结果加入”人 + 标准表”的验收节点</td>
+</tr>
+</tbody>
+</table>
+<p>每次修正都回到三个判断维度：重新判断这个任务的模糊度、风险度、确定性，然后重新选择执行者。</p>
+</section>
+</section>
+<section id="例子与实践" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="例子与实践"><span class="header-section-number">11.4</span> 例子与实践</h2>
+<section id="完整例子把任务编译的-workflow-分配执行者" class="level3" data-number="11.4.1">
+<h3 data-number="11.4.1" class="anchored" data-anchor-id="完整例子把任务编译的-workflow-分配执行者"><span class="header-section-number">11.4.1</span> 完整例子：把任务编译的 workflow 分配执行者</h3>
+<p>场景：你正在执行”任务编译”这个元任务——把模糊目标编译成任务系统。第 9 章的 workflow 包含以下任务：</p>
+<pre><code>T01 记录情境
+T02 识别真实意图
+T03 框定核心问题
+T04 定义目标产物
+T05 制定可检查标准
+T06 构造上下文包
+T07 拆解执行任务
+T08 编排 workflow
+T09 分配执行者
+T10 评估反馈
+T11 形成下一版</code></pre>
+<p>现在做四个动作。</p>
+<p><strong>动作一：判断每个任务的模糊度</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>任务</th>
+<th>边界明确？</th>
+<th>标准明确？</th>
+<th>路径明确？</th>
+<th>模糊度</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T01 记录情境</td>
+<td>是</td>
+<td>是</td>
+<td>是（按模板填）</td>
+<td>清晰</td>
+</tr>
+<tr class="even">
+<td>T02 识别真实意图</td>
+<td>否</td>
+<td>否</td>
+<td>否（需要理解语境）</td>
+<td>高度模糊</td>
+</tr>
+<tr class="odd">
+<td>T03 框定核心问题</td>
+<td>否</td>
+<td>否</td>
+<td>部分（有归类方法，但问题需要判断）</td>
+<td>高度模糊</td>
+</tr>
+<tr class="even">
+<td>T04 定义目标产物</td>
+<td>是（产物形式）</td>
+<td>是（有模板）</td>
+<td>是（按三步填写）</td>
+<td>清晰</td>
+</tr>
+<tr class="odd">
+<td>T05 制定可检查标准</td>
+<td>是（七个字段）</td>
+<td>是（合格状态定义）</td>
+<td>是（四个动作）</td>
+<td>清晰</td>
+</tr>
+<tr class="even">
+<td>T06 构造上下文包</td>
+<td>是（八个字段）</td>
+<td>是（有模板）</td>
+<td>是（按模板填）</td>
+<td>清晰</td>
+</tr>
+<tr class="odd">
+<td>T07 拆解执行任务</td>
+<td>是</td>
+<td>是</td>
+<td>是（五步流程）</td>
+<td>清晰</td>
+</tr>
+<tr class="even">
+<td>T08 编排 workflow</td>
+<td>是</td>
+<td>是</td>
+<td>是（五个动作）</td>
+<td>清晰</td>
+</tr>
+<tr class="odd">
+<td>T09 分配执行者</td>
+<td>是</td>
+<td>部分（有规则但需判断）</td>
+<td>是（四个动作）</td>
+<td>部分模糊</td>
+</tr>
+<tr class="even">
+<td>T10 评估反馈</td>
+<td>是（对照标准表）</td>
+<td>是（标准表已存在）</td>
+<td>是（四步检查）</td>
+<td>清晰</td>
+</tr>
+<tr class="odd">
+<td>T11 形成下一版</td>
+<td>是</td>
+<td>部分（需要决定改什么）</td>
+<td>是（五个动作）</td>
+<td>部分模糊</td>
+</tr>
+</tbody>
+</table>
+<p><strong>动作二：判断每个任务是否需要确定性操作</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>任务</th>
+<th>是否存在精确规则？</th>
+<th>确定性</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T01 记录情境</td>
+<td>字段固定，规则固定</td>
+<td>确定性</td>
+</tr>
+<tr class="even">
+<td>T02 识别真实意图</td>
+<td>没有精确规则，依赖语境理解</td>
+<td>非确定性</td>
+</tr>
+<tr class="odd">
+<td>T03 框定核心问题</td>
+<td>有归类方法，但最终判断依赖经验</td>
+<td>非确定性</td>
+</tr>
+<tr class="even">
+<td>T04 定义目标产物</td>
+<td>规则明确（三步法）</td>
+<td>确定性</td>
+</tr>
+<tr class="odd">
+<td>T05 制定可检查标准</td>
+<td>规则明确（四个动作）</td>
+<td>确定性</td>
+</tr>
+<tr class="even">
+<td>T06 构造上下文包</td>
+<td>字段固定，按模板填写</td>
+<td>确定性</td>
+</tr>
+<tr class="odd">
+<td>T07 拆解执行任务</td>
+<td>规则明确（五步流程）</td>
+<td>确定性</td>
+</tr>
+<tr class="even">
+<td>T08 编排 workflow</td>
+<td>规则明确（五个动作）</td>
+<td>确定性</td>
+</tr>
+<tr class="odd">
+<td>T09 分配执行者</td>
+<td>有分配规则，但需要判断任务性质</td>
+<td>半确定性</td>
+</tr>
+<tr class="even">
+<td>T10 评估反馈</td>
+<td>有标准表，逐行检查即可</td>
+<td>确定性</td>
+</tr>
+<tr class="odd">
+<td>T11 形成下一版</td>
+<td>需要判断哪些内容保留、哪些修改</td>
+<td>半确定性</td>
+</tr>
+</tbody>
+</table>
+<p><strong>动作三：判断每个任务的风险</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>任务</th>
+<th>最坏后果</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T01 记录情境</td>
+<td>记录错情境不影响后续，可修正</td>
+<td>低</td>
+</tr>
+<tr class="even">
+<td>T02 识别真实意图</td>
+<td>意图偏了，后续全偏，但可修正</td>
+<td>中</td>
+</tr>
+<tr class="odd">
+<td>T03 框定核心问题</td>
+<td>问题定错了，后续产物全错，成本高</td>
+<td>中</td>
+</tr>
+<tr class="even">
+<td>T04 定义目标产物</td>
+<td>产物定义错了，后续任务方向全错</td>
+<td>中</td>
+</tr>
+<tr class="odd">
+<td>T05 制定可检查标准</td>
+<td>标准松了，后续检查失效；紧了，可以放松</td>
+<td>中</td>
+</tr>
+<tr class="even">
+<td>T06 构造上下文包</td>
+<td>字段填错可修正</td>
+<td>低</td>
+</tr>
+<tr class="odd">
+<td>T07 拆解执行任务</td>
+<td>拆错了，后面 workflow 和分配都会受影响</td>
+<td>中</td>
+</tr>
+<tr class="even">
+<td>T08 编排 workflow</td>
+<td>顺序错可调整</td>
+<td>低</td>
+</tr>
+<tr class="odd">
+<td>T09 分配执行者</td>
+<td>分配错人，执行出问题但可修正</td>
+<td>中</td>
+</tr>
+<tr class="even">
+<td>T10 评估反馈</td>
+<td>评估错结果，下一版方向不对</td>
+<td>中</td>
+</tr>
+<tr class="odd">
+<td>T11 形成下一版</td>
+<td>版本记录错了也不影响执行</td>
+<td>低</td>
+</tr>
+</tbody>
+</table>
+<p><strong>动作四：分配执行者</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>任务</th>
+<th>模糊度</th>
+<th>确定性</th>
+<th>风险</th>
+<th>执行者</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T01</td>
+<td>记录情境</td>
+<td>清晰</td>
+<td>确定</td>
+<td>低</td>
+<td>工具 / 快速模型</td>
+<td>按模板填充，确定性高，不需要人介入</td>
+</tr>
+<tr class="even">
+<td>T02</td>
+<td>识别真实意图</td>
+<td>高度模糊</td>
+<td>不确定</td>
+<td>中</td>
+<td>人</td>
+<td>需要深层语境理解和判断力，模型无法准确识别真实意图</td>
+</tr>
+<tr class="odd">
+<td>T03</td>
+<td>框定核心问题</td>
+<td>高度模糊</td>
+<td>不确定</td>
+<td>中</td>
+<td>人</td>
+<td>核心问题决定后续所有产物，需要人的经验判断</td>
+</tr>
+<tr class="even">
+<td>T04</td>
+<td>定义目标产物</td>
+<td>清晰</td>
+<td>确定</td>
+<td>中</td>
+<td>模型 + 人审核</td>
+<td>模板清晰，模型可初稿，人检查方向和完整性</td>
+</tr>
+<tr class="odd">
+<td>T05</td>
+<td>制定可检查标准</td>
+<td>清晰</td>
+<td>确定</td>
+<td>中</td>
+<td>模型 + 人审核</td>
+<td>标准生成模型擅长，但字段数量和人判断标准需要人确认</td>
+</tr>
+<tr class="even">
+<td>T06</td>
+<td>构造上下文包</td>
+<td>清晰</td>
+<td>确定</td>
+<td>低</td>
+<td>工具 / 快速模型</td>
+<td>所有信息已在前面任务中，结构化填充不需要判断</td>
+</tr>
+<tr class="odd">
+<td>T07</td>
+<td>拆解执行任务</td>
+<td>清晰</td>
+<td>确定</td>
+<td>中</td>
+<td>模型 + 人审核</td>
+<td>拆解方法明确，但产物结构需要人确认</td>
+</tr>
+<tr class="even">
+<td>T08</td>
+<td>编排 workflow</td>
+<td>清晰</td>
+<td>确定</td>
+<td>低</td>
+<td>模型</td>
+<td>顺序和依赖规则明确，模型可独立完成</td>
+</tr>
+<tr class="odd">
+<td>T09</td>
+<td>分配执行者</td>
+<td>部分模糊</td>
+<td>半确定</td>
+<td>中</td>
+<td>人 + 模型</td>
+<td>模型按规则初拟分配，人判断特殊情况和风险调整</td>
+</tr>
+<tr class="even">
+<td>T10</td>
+<td>评估反馈</td>
+<td>清晰</td>
+<td>确定</td>
+<td>中</td>
+<td>人 + 标准表</td>
+<td>评估需要对照标准逐行检查，标准表提供依据，人做最终判断</td>
+</tr>
+<tr class="odd">
+<td>T11</td>
+<td>形成下一版</td>
+<td>部分模糊</td>
+<td>半确定</td>
+<td>低</td>
+<td>模型 + 人确认</td>
+<td>模型做结构化整理和版本记录，人确认修改方向</td>
+</tr>
+</tbody>
+</table>
+<p>以上分配表形成后，workflow 中的每一块都有了明确的执行者。</p>
+<p><strong>正确性检查：</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>检查项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>模糊任务分配给了人或强模型？</td>
+<td>T02、T03 分配给人类，T09 分配给人类 + 模型。通过。</td>
+</tr>
+<tr class="even">
+<td>高风险任务有人介入？</td>
+<td>本 workflow 中无高风险任务。T02、T03、T10 虽然中风险，都有人参与。通过。</td>
+</tr>
+<tr class="odd">
+<td>确定性任务分配给了工具？</td>
+<td>T01、T06 分配给工具 / 快速模型，T08 分配给模型。通过。</td>
+</tr>
+<tr class="even">
+<td>验收环节由人 + 标准完成？</td>
+<td>T10 分配给人类 + 标准表。通过。</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="练习为一条外部-workflow-分配执行者" class="level3" data-number="11.4.2">
+<h3 data-number="11.4.2" class="anchored" data-anchor-id="练习为一条外部-workflow-分配执行者"><span class="header-section-number">11.4.2</span> 练习：为一条外部 workflow 分配执行者</h3>
+<p>以下是一条”产品版本发布审批”workflow：</p>
+<pre><code>T01 收集本轮所有变更记录
+T02 判断变更是否影响 API 兼容性
+T03 生成发布说明文档
+T04 通知所有相关方
+T05 执行自动回归测试
+T06 判断是否通过回归测试
+T07 决定是否发布
+T08 执行部署
+T09 发送发布确认邮件</code></pre>
+<p>请完成以下三个动作：</p>
+<ol type="1">
+<li>为每个任务判断模糊度、确定性、风险等级。</li>
+<li>根据三个判断结果，为每个任务分配执行者（人 / 模型 / 工具 / 组合）。</li>
+<li>填写完整的执行分配表（含理由）。</li>
+</ol>
+<p>提示：重点关注 T02（判断 API 兼容性）、T06（判断测试通过）、T07（决定是否发布）这三个任务——它们的模糊度和风险等级会如何影响分配？</p>
+<p>自我检查：</p>
+<ol type="1">
+<li>模糊任务（判断 API 兼容性、判断测试是否通过、决定是否发布）是否分配给人或强模型？</li>
+<li>高风险任务（决定是否发布）是否有人介入？</li>
+<li>确定性任务（发送邮件、执行部署、执行测试）是否分配给了工具？</li>
+<li>每个分配是否有明确的理由？</li>
+</ol>
+</section>
+</section>
+<section id="小结" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="小结"><span class="header-section-number">11.5</span> 小结</h2>
+<p>Workflow 告诉你怎么执行，执行分配告诉谁去执行。分配的依据不是执行者的名气或成本，而是任务本身的三个性质：模糊度、风险度、确定性。模糊的任务需要判断力——交给人或强模型；清晰的任务可以自动化——交给模型或工具；高风险的决策必须人参与——无论它多么清晰。</p>
+<p>本章的四个动作——判断模糊度、判断确定性、判断风险、分配执行者——是一条可复用的分配链路。拿到任何 workflow，你都可以用这四个动作把它转换成一张执行分配表。分配表是任务编译的最后一站。分配表完成，任务系统就可以开始执行了。</p>
+<p>下一章（第 11 章）将进入执行后的环节：把输出结果放入评估反馈。执行不是终点，评估才是。有了可检查标准（第 6 章）和执行分配表（本章），下一步就是对照标准检查执行结果，生成修正规则，推动下一轮迭代。</p>
+</section>
+<section id="从业者输出" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="从业者输出"><span class="header-section-number">11.6</span> 从业者输出</h2>
+<p>读者学完本章后，能完成以下三项产物：</p>
+<ol type="1">
+<li><strong>任务模糊度判断表</strong>：对 workflow 中的每个任务，判断边界、标准、路径三个维度，汇总为模糊度标记。</li>
+<li><strong>任务风险判断表</strong>：对每个任务，评估最坏后果，标记为低 / 中 / 高风险。</li>
+<li><strong>执行分配表</strong>：把模糊度、确定性、风险三个判断合并，分配执行者并写出理由。</li>
+</ol>
+<p>模板：</p>
+<pre><code>### 动作一：判断模糊度
+
+| 任务 | 边界明确？ | 标准明确？ | 路径明确？ | 模糊度 |
+|------|-----------|-----------|-----------|--------|
+| ______ | 是 / 否 | 是 / 否 | 是 / 否 | 清晰 / 部分模糊 / 高度模糊 |
+
+### 动作二：判断确定性
+
+| 任务 | 是否存在精确规则？ | 确定性 |
+|------|-------------------|--------|
+| ______ | 是 / 否 / 部分 | 确定性 / 半确定性 / 非确定性 |
+
+### 动作三：判断风险
+
+| 任务 | 最坏后果 | 风险 |
+|------|---------|------|
+| ______ | ______ | 低 / 中 / 高 |
+
+### 动作四：执行分配表
+
+| # | 任务 | 模糊度 | 确定性 | 风险 | 执行者 | 理由 |
+|---|------|--------|--------|------|--------|------|
+| 1 | ______ | ______ | ______ | ______ | ______ | ______ |</code></pre>
+<p>自我检查清单：</p>
+<ul class="task-list">
+<li><label><input type="checkbox">每个任务都完成了模糊度判断（三个问题）</label></li>
+<li><label><input type="checkbox">每个任务都完成了确定性判断（是否有精确规则）</label></li>
+<li><label><input type="checkbox">每个任务都完成了风险判断（最坏后果是什么）</label></li>
+<li><label><input type="checkbox">模糊任务分配给了人或强模型</label></li>
+<li><label><input type="checkbox">高风险任务有人介入</label></li>
+<li><label><input type="checkbox">确定性任务分配给了工具</label></li>
+<li><label><input type="checkbox">透明任务（模型 + 人合作）有明确的分工边界</label></li>
+<li><label><input type="checkbox">验收环节由人 + 可检查标准完成</label></li>
+<li><label><input type="checkbox">每个分配都有理由，理由基于任务性质而非执行者名气</label></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-09-workflow.html" class="pagination-link" aria-label="把任务清单编排成 Workflow（From Task List to Workflow）">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">把任务清单编排成 Workflow（From Task List to Workflow）</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-11-evaluation-feedback.html" class="pagination-link" aria-label="把输出结果放入评估反馈（From Output to Evaluation Feedback）">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">把输出结果放入评估反馈（From Output to Evaluation Feedback）</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
